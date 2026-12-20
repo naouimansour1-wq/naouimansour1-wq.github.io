@@ -1,0 +1,2621 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>اشحنلي — شحن الألعاب والتطبيقات في الجزائر</title>
+<script>try{window.__tgLaunch=(location.hash||"")+"&"+(location.search||"");}catch(e){window.__tgLaunch="";}</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a; --bg2:#0e1424; --surface:#151d31; --surface2:#1c2742; --line:#263353;
+  --ink:#f2f5ff; --muted:#9fb0d0; --violet:#6d5cff; --violet2:#8b7bff; --cyan:#22c8f5;
+  --green:#2ee06f; --green2:#00c853; --gold:#ffc233; --danger:#ff6b6b;
+  --radius:18px; --shadow:0 16px 36px rgba(0,0,0,.45);
+  --bottomnav:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-bottom:calc(var(--bottomnav) + 20px);scroll-padding-top:84px}
+button,input,select,summary,a{scroll-margin-bottom:calc(var(--bottomnav) + 20px)}
+body{
+  margin:0;color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:16.5px;line-height:1.6;
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(109,92,255,.28),transparent 60%),
+    radial-gradient(760px 420px at 5% 220px,rgba(34,200,245,.14),transparent 60%),
+    var(--bg);
+  padding-bottom:calc(var(--bottomnav) + 18px);
+}
+h1,h2,h3,.price,.pkg-amt,.balance-num{font-family:"Cairo","Tajawal",sans-serif}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+
+/* ===== top app bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(10,14,26,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(38,51,83,.7);
+}
+.topbar-in{display:flex;align-items:center;gap:12px;min-height:66px}
+.user-chip{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+  width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));font-family:"Cairo",sans-serif;
+  font-weight:900;font-size:1.25rem;color:#fff;box-shadow:0 8px 20px rgba(109,92,255,.45);
+}
+.user-chip .hi{display:block;color:var(--muted);font-size:.82rem;line-height:1.25;white-space:nowrap}
+.user-chip .name{display:block;font-family:"Cairo",sans-serif;font-weight:800;line-height:1.3;white-space:nowrap}
+.brand{margin-inline-start:6px;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.3rem;text-decoration:none;white-space:nowrap}
+.brand em{font-style:normal;background:linear-gradient(90deg,var(--violet2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:560px){.brand{display:none}}
+.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:9px}
+.balance-pill{
+  display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:6px 8px 6px 16px;min-height:46px;
+}
+[dir="rtl"] .balance-pill{padding:6px 16px 6px 8px}
+.balance-pill svg{width:21px;height:21px;color:var(--gold);flex:none}
+.balance-pill .lbl{color:var(--muted);font-size:.78rem;line-height:1.2;display:block;text-align:start;white-space:nowrap}
+.balance-num{font-weight:900;line-height:1.2;display:block;text-align:start;unicode-bidi:isolate;white-space:nowrap}
+.balance-plus{
+  width:34px;height:34px;border-radius:50%;border:0;flex:none;
+  background:linear-gradient(135deg,var(--green2),#00994f);color:#fff;
+  font-size:1.25rem;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.icon-btn{
+  width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;text-decoration:none;flex:none;
+}
+.icon-btn svg{width:22px;height:22px}
+.icon-btn.tg{color:#4fc3f7}
+
+/* ===== banner ===== */
+.banner{
+  margin-top:18px;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow);
+  border:1px solid rgba(139,123,255,.35);min-height:210px;display:flex;align-items:center;
+  background:linear-gradient(120deg,#171036 0%,#241a63 55%,#0b3a5c 100%);
+}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 45%;opacity:.5}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(14,10,44,.92) 30%,rgba(14,10,44,.35) 75%,transparent)}
+.banner-in{position:relative;z-index:2;padding:28px 30px;max-width:640px}
+.banner .kicker{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(255,194,51,.16);color:var(--gold);
+  border:1px solid rgba(255,194,51,.45);border-radius:999px;padding:3px 13px;font-weight:800;font-size:.88rem;
+}
+.banner h1{margin:12px 0 6px;font-size:clamp(1.7rem,4.4vw,2.7rem);font-weight:900;line-height:1.3}
+.banner h1 .hl{color:var(--green)}
+.banner h1 .hl2{color:var(--gold)}
+.banner p{margin:0;color:#cdd9f6;font-size:1.05rem}
+.pay-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pay-chip{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 13px;font-weight:800;font-size:.9rem;
+}
+.pay-chip i{width:9px;height:9px;border-radius:50%;flex:none}
+@media(max-width:560px){
+  .banner-in{padding:18px}
+  .banner{min-height:0;margin-top:14px}
+  .banner h1{font-size:1.55rem;margin:9px 0 4px}
+  .banner p{font-size:.97rem}
+  .pay-row{margin-top:11px;gap:6px}
+  .pay-chip{padding:4px 10px;font-size:.84rem}
+  .wrap .stats{margin-top:10px;gap:8px;grid-template-columns:repeat(4,1fr)}
+  .wrap .stats>div{flex-direction:column;align-items:center;text-align:center;gap:5px;padding:10px 4px}
+  .wrap .stats svg{width:21px;height:21px}
+  .wrap .stats b{font-size:.8rem;line-height:1.3}
+  .wrap .stats span{display:none}
+  .tabs{margin-top:16px}
+  .tab{min-height:46px}
+  .tools{margin-top:10px}
+  .search input,.sort{min-height:50px}
+  .chips{margin-top:10px;gap:6px}
+  .chip{min-height:38px;padding:5px 12px;font-size:.92rem}
+}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.stats>div{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+  display:flex;gap:11px;align-items:center;
+}
+.stats svg{width:26px;height:26px;flex:none;color:var(--cyan)}
+.stats b{display:block;font-family:"Cairo",sans-serif;line-height:1.35}
+.stats span{color:var(--muted);font-size:.86rem;line-height:1.4;display:block}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.stats span{display:none}.stats>div{padding:11px 12px}}
+
+/* ===== categories / search ===== */
+.tabs{
+  display:flex;gap:6px;margin-top:26px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:6px;
+}
+.tab{
+  flex:1;min-height:50px;border:0;border-radius:12px;background:transparent;color:var(--muted);
+  font-family:"Cairo",sans-serif;font-weight:800;font-size:1.08rem;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.tab svg{width:21px;height:21px}
+.tab[aria-pressed="true"]{background:linear-gradient(135deg,var(--violet),#4a3fd6);color:#fff;box-shadow:0 8px 20px rgba(109,92,255,.4)}
+.tools{display:flex;gap:10px;margin-top:14px;flex-wrap:nowrap}
+.search{flex:1 1 auto;min-width:0;position:relative}
+.search svg{position:absolute;inset-inline-start:15px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--muted)}
+.search input{
+  width:100%;min-height:54px;border-radius:15px;border:1.5px solid var(--line);
+  background:var(--surface);padding:10px 47px 10px 16px;font-size:1rem;
+}
+.search input::placeholder{color:#7286ab}
+.search input:focus{outline:2px solid var(--violet);border-color:transparent}
+.sort{
+  min-height:54px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface);
+  padding:10px 12px;font-weight:800;flex:0 1 auto;max-width:44%;
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.chip{
+  min-height:42px;padding:7px 17px;border-radius:999px;border:1.5px solid var(--line);
+  background:transparent;color:var(--muted);font-weight:800;
+}
+.chip[aria-pressed="true"]{background:var(--surface2);color:#fff;border-color:var(--violet2);box-shadow:0 0 0 1px var(--violet2) inset}
+
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:28px 0 15px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(1.45rem,3.2vw,2rem);font-weight:900;display:flex;align-items:center;gap:10px}
+.sec-head h2 svg{width:27px;height:27px;color:var(--gold)}
+.sec-head p{margin:2px 0 0;color:var(--muted)}
+.count{color:var(--muted);font-weight:700}
+.count b{color:var(--cyan)}
+
+/* ===== game grid ===== */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
+.game{
+  text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);
+  padding:0;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.game:hover{transform:translateY(-3px);border-color:var(--violet2);box-shadow:var(--shadow)}
+.game-art{aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.game-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .25s ease}
+.game:hover .game-art img{transform:scale(1.06)}
+.game-art .mono{
+  font-family:"Cairo",sans-serif;font-weight:900;font-size:1.7rem;color:rgba(255,255,255,.92);
+  direction:ltr;text-shadow:0 4px 16px rgba(0,0,0,.4);padding:0 8px;text-align:center;line-height:1.2;
+}
+.game-art .tag{
+  position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:linear-gradient(135deg,#ff8a00,#e65100);
+  color:#fff;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.game-art .app-tag{background:linear-gradient(135deg,#1e96c8,#1565c0)}
+.game-body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:1px;flex:1;width:100%}
+.game-body b{font-family:"Cairo",sans-serif;font-size:1rem;line-height:1.4}
+.game-body .en{color:var(--muted);font-size:.82rem;direction:ltr;text-align:end;line-height:1.35;
+  white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+[dir="rtl"] .game-body .en{text-align:right}
+.game-body .cur{color:var(--muted);font-size:.86rem}
+.game-body .from{margin-top:auto;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.game-body .from span{color:var(--muted);font-size:.8rem}
+.price{font-weight:900;color:var(--green);font-size:1.02rem;unicode-bidi:isolate;white-space:nowrap}
+@media(max-width:640px){
+  .game-body{padding:9px 10px 11px}
+  .game-body b{font-size:.92rem}
+  .game-body .en{display:none}
+  .game-body .cur{font-size:.78rem}
+  .price{font-size:.94rem}
+  .game-body .from span{display:none}
+  .game-body .from{justify-content:flex-start}
+}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--muted);padding:46px 18px;
+  background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+}
+.empty b{color:var(--ink);font-family:"Cairo",sans-serif;font-size:1.15rem;display:block;margin-bottom:4px}
+
+/* ===== prices page ===== */
+.price-entry summary{justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.pe-name{display:flex;flex-direction:column;min-width:0}
+.pe-name b{font-family:"Cairo",sans-serif;font-size:1.05rem;line-height:1.4}
+.pe-name small{color:var(--muted);font-weight:700;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.pe-from{color:var(--muted);font-weight:700;font-size:.92rem;unicode-bidi:isolate}
+.pe-from b{color:var(--green)}
+.pe-from b.pe-flexy{color:#ce93d8}
+.pe-body{padding:2px 19px 17px}
+.pe-group{margin:15px 0 4px;font-family:"Cairo",sans-serif;font-weight:800;color:var(--gold)}
+.pe-row{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
+.pe-row .pe-label{min-width:0;overflow-wrap:anywhere}
+.pe-prices{white-space:nowrap;font-weight:800;unicode-bidi:isolate}
+.pe-prices .n{color:var(--green)}
+.pe-prices .f{color:#ce93d8}
+.pe-order{margin-top:15px;width:100%}
+.sheet-pm{margin:2px 0 17px}
+.pkg .pkg-amt{overflow-wrap:anywhere}
+
+/* ===== generic blocks ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:11px 24px;border-radius:14px;border:0;text-decoration:none;
+  font-weight:800;font-family:"Cairo",sans-serif;font-size:1rem;
+  background:linear-gradient(135deg,var(--green2),#00994f);color:#fff;
+  box-shadow:0 9px 22px rgba(0,200,83,.32);
+}
+.btn:active{transform:translateY(1px)}
+.btn.violet{background:linear-gradient(135deg,var(--violet),#4a3fd6);box-shadow:0 9px 22px rgba(109,92,255,.4)}
+.btn.tg{background:linear-gradient(135deg,#37aee2,#1e96c8);box-shadow:0 9px 22px rgba(30,150,200,.38)}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px}
+.step .num{
+  width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--violet),#4a3fd6);color:#fff;
+  font-family:"Cairo",sans-serif;font-weight:900;font-size:1.25rem;margin-bottom:12px;
+}
+.step:nth-child(2) .num{background:linear-gradient(135deg,#ffc233,#e09a00);color:#2c1e00}
+.step:nth-child(3) .num{background:linear-gradient(135deg,var(--green2),#00994f)}
+.step h3{margin:0 0 5px;font-size:1.15rem}
+.step p{margin:0;color:var(--muted)}
+.pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+@media(max-width:900px){.pay-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.pay-grid{grid-template-columns:1fr}}
+.pay-card{border-radius:var(--radius);padding:21px;color:#fff;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.pay-card::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.1);inset-inline-end:-60px;bottom:-95px}
+.pay-card.baridi{background:linear-gradient(135deg,#0a4d8f,#062c54)}
+.pay-card.dahabia{background:linear-gradient(135deg,#8a5c00,#4d3300)}
+.pay-card.ccp{background:linear-gradient(135deg,#0b6e4f,#043d2b)}
+.pay-card.flexy{background:linear-gradient(135deg,#7b1fa2,#420a5e)}
+.pay-card.satim{background:linear-gradient(135deg,#0f766e,#083f3a)}
+.pay-card.balance{background:linear-gradient(135deg,#6d5cff,#0b5a7a)}
+.pay-grid{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}
+
+/* home tiles (ichhan style) */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{
+  border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px 8px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-family:"Cairo",sans-serif;
+  font-size:.95rem;min-height:88px;justify-content:center;text-align:center;
+}
+.tile .t-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff}
+.tile .t-ico svg{width:23px;height:23px}
+.tile:active{transform:translateY(1px)}
+.tile small{color:var(--muted);font-weight:700;font-size:.76rem;font-family:"Tajawal",sans-serif;line-height:1.3}
+
+/* price mode toggle */
+.price-mode{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.price-mode .pm-label{font-weight:800;font-family:"Cairo",sans-serif}
+.pm-switch{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.pm-btn{border:0;background:transparent;color:var(--muted);font-weight:800;font-family:"Cairo",sans-serif;
+  border-radius:999px;padding:8px 18px;min-height:42px}
+.pm-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--green2),#00994f);color:#fff}
+.pm-btn.flexy[aria-pressed="true"]{background:linear-gradient(135deg,#9c27b0,#6a1b9a)}
+.price-mode .pm-note{color:var(--muted);font-size:.88rem}
+@media(max-width:640px){.tab{font-size:.92rem;gap:5px;padding:0 2px}.tab svg{width:18px;height:18px}}
+
+/* quantity + review + how */
+.qty-row{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;gap:4px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:var(--surface2);color:#fff;font-size:1.25rem;font-weight:900;line-height:1}
+.qty b{min-width:44px;text-align:center;font-family:"Cairo",sans-serif;font-size:1.15rem}
+.how-box{margin-top:18px;background:rgba(34,200,245,.08);border:1px solid rgba(34,200,245,.35);border-radius:14px}
+.how-box summary{color:var(--cyan)}
+.how-box p{color:#cdd9f6}
+/* eFootball (by account) tutorial video + how charging works */
+.ef-guide{margin-top:18px}
+.ef-video-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;
+  padding:13px 20px;border-radius:15px;text-decoration:none;text-align:center;
+  font-family:"Cairo",sans-serif;font-weight:900;font-size:1.08rem;color:#fff;
+  background:linear-gradient(135deg,#3d4b63,#232f4f);border:1px solid rgba(139,123,255,.55);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.ef-video-btn:active{transform:translateY(1px)}
+.ef-video-btn .ef-dur{unicode-bidi:isolate;color:#cdd9f6}
+.ef-video-btn .ef-ext{margin-inline-start:auto;color:#9fb0d0;font-size:.95rem}
+.ef-how{
+  margin-top:12px;background:rgba(34,200,245,.08);border:1px solid rgba(34,200,245,.35);
+  border-radius:15px;padding:17px 19px 15px;
+}
+.ef-how h5{margin:0 0 9px;font-family:"Cairo",sans-serif;font-size:1.12rem;color:var(--cyan)}
+.ef-how p{margin:0 0 9px;color:#dbe6fb;line-height:1.75}
+.ef-how ol{margin:0 0 9px;padding-inline-start:22px;color:#dbe6fb;line-height:1.75}
+.ef-how li{margin-bottom:5px}
+.ef-how .ef-lock{font-weight:800;color:#fff}
+.ef-how .ef-warn{margin-bottom:0}
+body.light .ef-how p,body.light .ef-how ol{color:#24365e}
+body.light .ef-how .ef-lock{color:#16203a}
+body.light .ef-video-btn{background:linear-gradient(135deg,#4a5a7d,#2c3a5c)}
+.ef-noinfo{
+  background:rgba(46,224,111,.09);border:1px solid rgba(46,224,111,.4);border-radius:14px;
+  padding:15px 17px;line-height:1.75;
+}
+.ef-noinfo b{font-family:"Cairo",sans-serif;color:var(--green)}
+body.light .ef-noinfo b{color:#007a37}
+/* catalogue controls: price mode, sort, ichhan category chips */
+.catalog-controls{
+  margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;
+}
+.catalog-controls .price-mode{margin-top:0;flex:1 1 430px;min-width:0}
+.sort-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:0;flex:0 1 280px}
+.sort-row label{font-weight:800;font-family:"Cairo",sans-serif}
+.sort-row .sort{min-height:46px;border-radius:999px;background:var(--bg2);max-width:100%;flex:1 1 170px}
+.home-chips{margin-top:12px}
+.home-chips .chip{min-height:42px}
+#pricesPayDetail{flex:1 1 100%}
+@media(max-width:560px){
+  .catalog-controls{padding:10px 12px;gap:8px 10px}
+  .home-controls{flex-wrap:nowrap;align-items:flex-start}
+  .catalog-controls .price-mode{flex:1 1 auto;min-width:0;gap:6px}
+  .catalog-controls .pm-label{display:none}
+  .pm-switch{padding:3px}
+  .pm-btn{padding:7px 8px;min-height:40px;font-size:.88rem;white-space:nowrap}
+  .pm-note{flex:1 1 100%;font-size:.82rem;line-height:1.45}
+  .sort-row{flex:0 0 104px;gap:0}
+  .sort-row label{display:none}
+  .sort-row .sort{flex:1 1 104px;min-height:46px;padding:8px 7px;font-size:.88rem}
+  .home-chips{gap:7px}
+  .home-chips .chip{padding:6px 11px;font-size:.9rem;min-height:40px}
+}
+
+/* payment details shown as soon as a method is chosen */
+.pay-detail{
+  margin-top:14px;border-radius:16px;padding:16px 18px;line-height:1.75;
+  background:rgba(34,200,245,.08);border:1px solid rgba(34,200,245,.38);
+}
+.pay-detail.flexy{background:rgba(156,39,176,.14);border-color:rgba(206,147,216,.55)}
+.pay-detail.baridi,.pay-detail.ccp{background:rgba(46,224,111,.08);border-color:rgba(46,224,111,.4)}
+.pay-detail.dahabia{background:rgba(255,194,51,.1);border-color:rgba(255,194,51,.45)}
+.pay-detail.satim{background:rgba(45,212,191,.09);border-color:rgba(45,212,191,.45)}
+.pay-detail h5{margin:0 0 8px;font-family:"Cairo",sans-serif;font-size:1.08rem}
+.pay-detail p{margin:0 0 7px}
+.pay-detail p:last-child{margin-bottom:0}
+.pay-detail .pay-number{
+  display:block;font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(1.25rem,5vw,1.65rem);
+  direction:ltr;text-align:right;unicode-bidi:embed;letter-spacing:.03em;overflow-wrap:anywhere;
+}
+.pay-detail .pay-meta{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:8px}
+.pay-detail .pay-meta b{font-family:"Cairo",sans-serif;unicode-bidi:isolate}
+.prices-pay{margin-top:16px}
+body.light .pay-detail{color:#24365e}
+
+/* eFootball 9-step guide + player-ID help */
+.ef-steps,.id-help{
+  margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+}
+.ef-steps summary,.id-help summary{
+  min-height:56px;padding:14px 18px;font-size:1.05rem;color:#fff;
+  background:linear-gradient(135deg,#26365e,#17233f);
+}
+body.light .ef-steps summary,body.light .id-help summary{color:#fff}
+.ef-steps .guide-body,.id-help .guide-body{padding:16px 18px 18px}
+.ef-steps ol,.id-help ol{margin:0;padding-inline-start:24px;line-height:1.8;color:#dbe6fb}
+.ef-steps li,.id-help li{margin-bottom:8px}
+.ef-steps .guide-end,.id-help .guide-end{margin:12px 0 0;color:var(--muted);font-weight:700}
+.ef-steps .ef-video-btn{margin-top:14px}
+body.light .ef-steps ol,body.light .id-help ol{color:#24365e}
+.id-help{margin-top:18px}
+.id-help .video-soon{
+  display:inline-flex;margin-top:12px;padding:7px 13px;border-radius:999px;
+  background:var(--surface2);border:1px dashed var(--line);color:var(--muted);font-weight:800;
+}
+
+/* order status: payment / processing / completed */
+.status-track{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:11px}
+.status-track .st{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;color:var(--muted);font-size:.84rem;font-weight:800;background:var(--bg2);
+}
+.status-track .st.active{color:#2c1e00;background:var(--gold);border-color:var(--gold)}
+.status-track .st.done{color:#062b16;background:var(--green);border-color:var(--green)}
+.status-track .st-arrow{color:var(--muted);font-weight:900}
+.success .status-track{justify-content:center;margin:14px 0 4px}
+@media(max-width:560px){
+  .order-item{align-items:flex-start}
+  .order-item .status{display:none}
+  .status-track .st{padding:3px 9px;font-size:.8rem}
+}
+.pkg .pkg-flexy{display:block;color:#ce93d8;font-size:.8rem;font-weight:800;margin-top:2px;unicode-bidi:isolate}
+.extra .x-flexy{display:block;color:#ce93d8;font-size:.78rem;font-weight:800;text-align:end;unicode-bidi:isolate}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-top:16px}
+.review .r-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.review .r-row:last-child{border-bottom:0}
+.review .r-row span{color:var(--muted)}
+.review .r-row b{font-family:"Cairo",sans-serif;text-align:end;unicode-bidi:isolate}
+.review .r-total b{color:var(--green);font-size:1.3rem}
+.review-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.review-actions .btn{flex:1 1 180px;min-height:55px;font-size:1.08rem}
+
+/* support assistant / tickets / my id */
+.chat-box{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.65;white-space:pre-wrap}
+.msg.bot{background:var(--surface2);align-self:flex-start;border-end-start-radius:4px}
+.msg.me{background:linear-gradient(135deg,var(--violet),#4a3fd6);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.chat-row{display:flex;gap:9px;margin-top:12px}
+.chat-row input{flex:1;min-width:0;min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg2);padding:10px 14px}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.myid-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg2);border:1.5px dashed var(--violet2);border-radius:14px;padding:14px 16px}
+.myid-box .id{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.15rem;direction:ltr;unicode-bidi:embed}
+.ticket-item{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:10px}
+.ticket-item b{font-family:"Cairo",sans-serif}
+textarea{width:100%;min-height:96px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);padding:11px 14px;font:inherit;color:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--violet);border-color:transparent}
+.hist-item{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hist-item:last-child{border-bottom:0}
+.hist-item .meta{color:var(--muted);font-size:.9rem}
+.svc-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.svc-opts{grid-template-columns:1fr 1fr}}
+
+.pay-card h3{margin:0 0 6px;font-size:1.22rem;display:flex;align-items:center;gap:9px}
+.pay-card h3 svg{width:27px;height:27px;flex:none}
+.pay-card p{margin:0;color:rgba(255,255,255,.88);font-size:.95rem;position:relative;z-index:1}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-family:"Cairo",sans-serif;padding:15px 19px;min-height:52px;display:flex;align-items:center}
+details p{margin:0;padding:0 19px 17px;color:var(--muted)}
+
+/* ===== wallet / orders / support ===== */
+.wallet-card{
+  margin-top:20px;border-radius:24px;padding:26px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  background:linear-gradient(125deg,#241a63,#4a3fd6 55%,#0b5a7a);border:1px solid rgba(139,123,255,.45);
+}
+.wallet-card::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,.09);inset-inline-end:-90px;top:-150px}
+.wallet-card .lbl{color:#cdd9f6;font-weight:700}
+.wallet-card .big{font-family:"Cairo",sans-serif;font-weight:900;font-size:2.6rem;line-height:1.25;unicode-bidi:isolate}
+.wallet-card p{margin:4px 0 0;color:#cdd9f6;position:relative;z-index:1;max-width:36em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px}
+.panel h3{margin:0 0 4px;font-size:1.25rem}
+.panel>p{margin:0 0 15px;color:var(--muted)}
+.amt-row{display:flex;gap:9px;flex-wrap:wrap}
+.amt{
+  min-height:50px;padding:9px 20px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--bg2);font-family:"Cairo",sans-serif;font-weight:900;font-size:1.05rem;unicode-bidi:isolate;
+}
+.amt[aria-pressed="true"]{border-color:var(--green2);box-shadow:0 0 0 2px var(--green2) inset;color:var(--green)}
+.field label{display:block;font-weight:800;margin-bottom:6px;font-size:.95rem}
+.field input,.field select{
+  width:100%;min-height:52px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--bg2);padding:10px 14px;font-size:1rem;
+}
+.field input:focus,.field select:focus{outline:2px solid var(--violet);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.hint{color:var(--muted);font-size:.88rem;margin-top:5px}
+.err{color:var(--danger);font-weight:700;font-size:.92rem;min-height:1.5em;margin-top:6px}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.pay-opts{grid-template-columns:1fr}}
+.pay-opt{
+  border:1.5px solid var(--line);background:var(--bg2);border-radius:14px;
+  padding:14px;text-align:start;display:flex;gap:12px;align-items:center;min-height:64px;
+}
+.pay-opt .dot{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.pay-opt .dot svg{width:22px;height:22px}
+.pay-opt b{font-family:"Cairo",sans-serif;display:block;line-height:1.4}
+.pay-opt span{color:var(--muted);font-size:.87rem;display:block}
+.pay-opt[aria-pressed="true"]{border-color:var(--green2);box-shadow:0 0 0 2px var(--green2) inset}
+.notice{
+  margin-top:16px;background:rgba(255,194,51,.1);border:1px solid rgba(255,194,51,.4);
+  border-radius:14px;padding:16px 18px;
+}
+.notice b{font-family:"Cairo",sans-serif;color:var(--gold)}
+.notice ol{margin:8px 0 0;padding-inline-start:20px}
+.ltr-num{direction:ltr;unicode-bidi:embed;font-weight:900;letter-spacing:.04em}
+.order-item{
+  display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:11px;
+}
+.order-item img,.order-item .thumb{
+  width:62px;height:62px;border-radius:14px;object-fit:cover;flex:none;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-family:"Cairo",sans-serif;font-weight:900;direction:ltr;overflow:hidden;
+}
+.order-item .grow{flex:1;min-width:0}
+.order-item b{font-family:"Cairo",sans-serif;display:block;line-height:1.4}
+.order-item .meta{color:var(--muted);font-size:.9rem}
+.order-item .code{font-family:"Cairo",sans-serif;font-weight:800;direction:ltr;unicode-bidi:embed;color:var(--cyan)}
+.status{
+  flex:none;font-size:.82rem;font-weight:800;border-radius:999px;padding:4px 12px;
+  background:rgba(255,194,51,.14);color:var(--gold);border:1px solid rgba(255,194,51,.45);text-align:center;
+}
+.support-hero{
+  margin-top:20px;border-radius:24px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  background:linear-gradient(125deg,#0b3a5c,#1e96c8);border:1px solid rgba(79,195,247,.45);
+}
+.support-hero h2{margin:0 0 6px;font-size:1.7rem;font-weight:900}
+.support-hero p{margin:0 0 18px;color:#d8f1fd;max-width:38em}
+.saved-note{color:var(--green);font-weight:800;min-height:1.6em;margin-top:10px}
+footer{margin-top:46px;border-top:1px solid var(--line);padding:24px 0 8px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.tg-float{
+  position:fixed;inset-inline-end:16px;z-index:44;width:56px;height:56px;border-radius:50%;
+  bottom:calc(var(--bottomnav) + 16px);
+  background:linear-gradient(135deg,#37aee2,#1e96c8);color:#fff;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:0 12px 26px rgba(30,150,200,.45);border:1px solid rgba(255,255,255,.35);
+}
+.tg-float svg{width:27px;height:27px}
+
+/* ===== bottom nav ===== */
+.bottomnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:rgba(13,18,36,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.bottomnav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.bnav{
+  border:0;background:transparent;color:var(--muted);min-height:68px;padding:9px 4px 7px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-weight:800;font-size:.9rem;position:relative;
+}
+.bnav svg{width:25px;height:25px}
+.bnav[aria-current="page"]{color:#fff}
+.bnav[aria-current="page"] svg{color:var(--violet2)}
+.bnav[aria-current="page"]::before{
+  content:"";position:absolute;top:0;width:44px;height:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,var(--violet),var(--cyan));
+}
+.bnav .badge{
+  position:absolute;top:7px;inset-inline-start:calc(50% + 4px);min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:#e65100;color:#fff;font-size:.74rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ===== order sheet ===== */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(3,6,16,.72);backdrop-filter:blur(5px);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--bg2);width:min(700px,100%);max-height:94dvh;overflow:auto;
+  border:1px solid var(--line);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:10px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:up .22s ease;
+}
+@media(min-width:720px){.overlay{align-items:center;padding:20px}.sheet{border-radius:24px;border-bottom:1px solid var(--line)}}
+@keyframes up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .sheet{animation:none}html{scroll-behavior:auto}
+  .game,.game-art img{transition:none}.game:hover{transform:none}.game:hover .game-art img{transform:none}
+}
+.sheet-hero{margin:-10px -22px 0;position:relative;height:170px;overflow:hidden}
+.sheet-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg2) 4%,transparent 65%)}
+.sheet-head{display:flex;align-items:center;gap:14px;padding:6px 0 2px;position:relative;z-index:2}
+.sheet-head .mini{
+  width:58px;height:58px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.05rem;direction:ltr;overflow:hidden;
+  border:2px solid var(--line);margin-top:-34px;background:var(--surface);
+}
+.sheet-head .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet-head h3{margin:0;font-size:1.42rem;line-height:1.35}
+.sheet-head p{margin:0;color:var(--muted);font-size:.93rem}
+.close{
+  margin-inline-start:auto;width:44px;height:44px;flex:none;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--surface);font-size:1.15rem;line-height:1;
+}
+.sheet h4{margin:22px 0 10px;font-family:"Cairo",sans-serif;font-size:1.08rem;display:flex;align-items:center;gap:9px}
+.sheet h4 .n{
+  width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,var(--violet),#4a3fd6);color:#fff;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.92rem;
+}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.pkgs{grid-template-columns:repeat(2,1fr)}}
+.pkg{
+  border:1.5px solid var(--line);background:var(--surface);border-radius:14px;
+  padding:15px 10px 13px;text-align:center;min-height:44px;position:relative;
+}
+.pkg .pkg-amt{font-weight:900;font-size:1.28rem;display:block;line-height:1.3;unicode-bidi:isolate}
+.pkg .pkg-cur{color:var(--muted);font-size:.85rem;display:block}
+.pkg .pkg-price{font-weight:900;color:var(--green);display:block;margin-top:5px;unicode-bidi:isolate}
+.pkg[aria-pressed="true"]{border-color:var(--green2);box-shadow:0 0 0 2px var(--green2) inset;background:rgba(0,200,83,.09)}
+.pkg .hot{
+  position:absolute;top:-10px;inset-inline-start:10px;background:linear-gradient(135deg,#ff8a00,#e65100);color:#fff;
+  font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;
+}
+.sub-label{margin:16px 0 9px;color:var(--muted);font-weight:800;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.sub-label:first-of-type{margin-top:0}
+.sub-label.gold{color:var(--gold)}
+.sub-label svg{width:19px;height:19px;flex:none}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.extras{grid-template-columns:1fr}}
+.extra{
+  border:1.5px solid rgba(255,194,51,.45);background:linear-gradient(145deg,rgba(255,194,51,.09),var(--surface) 55%);
+  border-radius:14px;padding:13px 15px;text-align:start;display:flex;align-items:center;gap:12px;min-height:64px;width:100%;
+}
+.extra .x-ico{
+  width:42px;height:42px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ffc233,#e09a00);color:#2c1e00;
+}
+.extra .x-ico svg{width:23px;height:23px}
+.extra .x-body{flex:1;min-width:0}
+.extra b{font-family:"Cairo",sans-serif;display:block;line-height:1.4}
+.extra .x-desc{color:var(--muted);font-size:.86rem;display:block;line-height:1.45}
+.extra .x-price{font-family:"Cairo",sans-serif;font-weight:900;color:var(--gold);white-space:nowrap;unicode-bidi:isolate}
+.extra .x-badge{
+  display:inline-block;background:rgba(255,194,51,.16);border:1px solid rgba(255,194,51,.5);color:var(--gold);
+  font-size:.72rem;font-weight:800;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:2px;
+}
+.extra[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset;background:rgba(255,194,51,.13)}
+.game-body .feat{
+  color:var(--gold);font-size:.8rem;font-weight:800;display:flex;align-items:center;gap:5px;line-height:1.4;
+}
+.game-body .feat svg{width:14px;height:14px;flex:none}
+@media(max-width:640px){.game-body .feat{font-size:.74rem}}
+.total-bar{
+  position:sticky;bottom:0;margin:24px -22px -22px;padding:15px 22px calc(15px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface);border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;z-index:3;
+}
+.total-bar .sum small{display:block;color:var(--muted);font-weight:700}
+.total-bar .sum b{font-family:"Cairo",sans-serif;font-size:1.45rem;color:var(--green);unicode-bidi:isolate}
+.total-bar .btn{margin-inline-start:auto;flex:1;max-width:330px;min-height:55px;font-size:1.1rem}
+.success{text-align:center;padding:16px 0 4px}
+.success .ok{
+  width:78px;height:78px;margin:0 auto 14px;border-radius:50%;
+  background:rgba(0,200,83,.15);border:1px solid rgba(46,224,111,.5);
+  display:flex;align-items:center;justify-content:center;color:var(--green);
+}
+.success .ok svg{width:40px;height:40px}
+.success h3{margin:0 0 4px;font-size:1.55rem}
+.success .code{
+  display:inline-block;margin:10px 0 4px;background:var(--surface2);border:1.5px dashed var(--violet2);
+  border-radius:12px;padding:8px 22px;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.28rem;direction:ltr;letter-spacing:.06em;
+}
+.summary{
+  text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin:18px 0;white-space:pre-wrap;font-size:.98rem;line-height:1.85;
+}
+.success .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.success .actions .btn{flex:1 1 180px}
+.success .notice{text-align:start;margin:0 0 18px}
+
+/* ===== ichhan-style home (Telegram mini-app look) ===== */
+:root{--bg:#070b16;--bg2:#0b1120;--surface:#11182b;--surface2:#1a2340;--line:#232f4f;--muted:#93a3c4}
+body{background:var(--bg)}
+#view-home{max-width:780px;margin:0 auto}
+.topbar{position:static;background:transparent;border-bottom:0;backdrop-filter:none;padding-top:14px}
+.topbar-in{
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  min-height:64px;padding:7px 9px;gap:10px;max-width:780px;
+}
+.user-chip{gap:11px}
+.avatar{width:50px;height:50px;border-radius:15px;overflow:hidden;font-size:1.35rem}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.user-chip .name{font-size:1.06rem}
+.user-chip .hi{font-size:.86rem;direction:ltr;text-align:right;unicode-bidi:embed}
+.top-actions{gap:9px}
+.balance-pill{border-radius:16px;min-height:50px;padding:6px 16px;background:var(--bg2);font-family:"Cairo",sans-serif}
+[dir="rtl"] .balance-pill{padding:6px 16px}
+.balance-pill .bag{font-size:1.25rem;line-height:1}
+.balance-num{font-size:1.08rem}
+.theme-btn{
+  width:50px;height:50px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);
+  font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center;flex:none;
+}
+.greeting{margin:22px 4px 4px}
+.greeting h1{margin:0;font-size:clamp(1.55rem,5vw,2rem);font-weight:900;line-height:1.35}
+.greeting p{margin:2px 0 0;color:var(--muted);font-size:1.12rem;font-weight:700}
+.tiles{grid-template-columns:repeat(6,1fr);gap:14px 8px;margin-top:20px}
+.tile{border:0;background:transparent;padding:0;min-height:0;gap:7px;font-size:.92rem;border-radius:14px}
+.tile .t-ico{
+  width:58px;height:58px;max-width:100%;aspect-ratio:1;border-radius:17px;
+  background:var(--surface);border:1px solid var(--line);font-size:1.55rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.tile:active .t-ico{border-color:var(--violet2)}
+@media(max-width:480px){
+  .tiles{gap:12px 4px}
+  .tile{font-size:.8rem}
+  .tile .t-ico{width:52px;height:52px;font-size:1.35rem;border-radius:15px}
+  .user-chip .name{font-size:.98rem}
+  .balance-pill{padding:6px 11px}
+  [dir="rtl"] .balance-pill{padding:6px 11px}
+  .theme-btn{width:46px;height:46px}
+  .avatar{width:46px;height:46px}
+}
+.tools{margin-top:22px}
+.search input{
+  min-height:58px;border-radius:17px;border:1px solid var(--line);background:var(--surface);
+  padding:10px 18px 10px 50px;font-size:1.05rem;text-align:start;
+}
+.search .s-ico{position:absolute;inset-inline-end:17px;top:50%;translate:0 -50%;font-size:1.25rem;pointer-events:none}
+.tabs{background:transparent;border:0;padding:0;gap:10px;margin-top:16px;justify-content:flex-start}
+.tab{
+  flex:0 1 auto;min-height:50px;padding:8px 26px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-size:1.05rem;
+}
+.tab[aria-pressed="true"]{background:linear-gradient(135deg,#7b6cff,#5a4ae0);color:#fff;border-color:transparent}
+@media(max-width:480px){.tab{padding:8px 17px;font-size:.98rem}}
+.grid{grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}}
+@media(max-width:340px){.grid{grid-template-columns:repeat(2,1fr)}}
+.game{border-radius:20px;background:var(--surface);text-align:center}
+.game-art{aspect-ratio:1/1;margin:9px 9px 0;border-radius:15px}
+.game-art .tag{
+  top:0;inset-inline-start:0;border-radius:0 0 12px 0;padding:3px 12px 3px 9px;
+  background:linear-gradient(135deg,#ff3b30,#d81b3a);font-family:"Cairo",sans-serif;letter-spacing:.05em;
+}
+.game-body{padding:10px 8px 14px;align-items:center;gap:3px}
+.game-body b{font-size:1.02rem;text-align:center;min-height:2.7em;display:flex;align-items:center}
+.game-body .from{margin-top:2px;padding-top:0;justify-content:center;gap:6px}
+.game-body .from span{display:inline;color:var(--muted);font-size:.92rem}
+.price{color:#ffb340;font-size:1.08rem}
+@media(max-width:640px){
+  .game-body b{font-size:.9rem}
+  .price{font-size:.98rem}
+  .game-body .from span{font-size:.85rem}
+}
+.bottomnav{
+  left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border:1px solid var(--line);border-radius:24px;background:rgba(13,18,36,.96);
+  padding-bottom:0;box-shadow:0 18px 40px rgba(0,0,0,.5);
+}
+.bottomnav-in{max-width:780px;padding:7px}
+.bnav{min-height:60px;border-radius:18px;font-size:.88rem;gap:2px}
+.bnav .b-ico{font-size:1.45rem;line-height:1.15}
+.bnav .b-ico.sos{
+  background:#e53935;color:#fff;font-family:"Cairo",sans-serif;font-weight:900;font-size:.82rem;
+  border-radius:7px;padding:3px 7px;letter-spacing:.04em;
+}
+.bnav[aria-current="page"]{background:var(--surface2);color:#fff}
+.bnav[aria-current="page"]::before{display:none}
+body{padding-bottom:calc(var(--bottomnav) + 34px)}
+.tg-float{display:none}
+.tile{white-space:nowrap}
+@media(max-width:480px){.tile{font-size:.76rem}}
+
+/* light theme (sun/moon toggle) */
+body.light{
+  --bg:#eef1f8;--bg2:#ffffff;--surface:#ffffff;--surface2:#e6ebf7;--line:#d3dbee;
+  --ink:#16203a;--muted:#5b6b8c;--shadow:0 16px 36px rgba(30,45,90,.16);
+}
+body.light .bottomnav{background:rgba(255,255,255,.97)}
+body.light .search input::placeholder{color:#8494b5}
+body.light .how-box p{color:#33456e}
+body.light .msg.bot{background:var(--surface2)}
+body.light .qty button{color:var(--ink)}
+body.light .wallet-card,body.light .support-hero{color:#fff}
+.guest-hint{margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:14.5px}
+.guest-hint a{color:var(--cyan);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="user-chip">
+      <span class="avatar" id="userAvatar" aria-hidden="true">ز</span>
+      <span>
+        <span class="name" id="userName">زائر</span>
+        <span class="hi" id="userHandle"></span>
+      </span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="balance-pill" data-goto="wallet" aria-label="رصيدي، اضغط لشحن الرصيد">
+        <span class="bag" aria-hidden="true">💰</span>
+        <span class="balance-num" id="topBalance">0 دج</span>
+      </button>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="الوضع الليلي / النهاري" aria-pressed="false">☀️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<div id="view-home">
+  <div class="greeting">
+    <h1>أهلاً، <span id="greetName">زائر</span> 👋</h1>
+    <p>ربي يسهل أمورك 🤲</p>
+    <p class="guest-hint" id="guestHint" hidden>راك داخل كزائر. افتح المتجر من بوت تيليجرام باش يبان اسمك وصورتك هنا:
+      <a href="https://t.me/ashhenli_bot/Ashhenli" target="_blank" rel="noopener">@ashhenli_bot</a></p>
+  </div>
+
+  <div class="tiles" id="tiles" aria-label="خدمات المتجر">
+    <button type="button" class="tile" data-tile="deposit"><span class="t-ico" aria-hidden="true">➕</span>إيداع</button>
+    <button type="button" class="tile" data-tile="transfer"><span class="t-ico" aria-hidden="true">🔁</span>تحويل</button>
+    <button type="button" class="tile" data-tile="prices"><span class="t-ico" aria-hidden="true">🏷️</span>الأسعار</button>
+    <button type="button" class="tile" data-tile="history"><span class="t-ico" aria-hidden="true">📜</span>السجل</button>
+    <button type="button" class="tile" data-tile="earn"><span class="t-ico" aria-hidden="true">🎁</span>اربح</button>
+    <button type="button" class="tile" data-tile="tutorials"><span class="t-ico" aria-hidden="true">🎬</span>شروحات</button>
+    <button type="button" class="tile" data-tile="aliexpress"><span class="t-ico" aria-hidden="true">🛒</span>AliExpress</button>
+    <button type="button" class="tile" data-tile="phone"><span class="t-ico" aria-hidden="true">📱</span>شحن الهاتف</button>
+    <button type="button" class="tile" data-tile="internet"><span class="t-ico" aria-hidden="true">🌐</span>الإنترنت</button>
+    <button type="button" class="tile" data-tile="bills"><span class="t-ico" aria-hidden="true">🧾</span>الفواتير</button>
+  </div>
+
+  <div class="tools">
+    <div class="search">
+      <span class="s-ico" aria-hidden="true">🔍</span>
+      <input id="search" type="search" placeholder="ابحث عن لعبة أو تطبيق..." aria-label="ابحث عن لعبة أو تطبيق">
+    </div>
+  </div>
+
+  <!-- categories -->
+  <div class="tabs" role="group" aria-label="التصنيفات">
+    <button type="button" class="tab" data-tab="all" aria-pressed="true">الكل</button>
+    <button type="button" class="tab" data-tab="game" aria-pressed="false">الألعاب 🎮</button>
+    <button type="button" class="tab" data-tab="app" aria-pressed="false">التطبيقات 📱</button>
+  </div>
+
+  <div class="chips home-chips" role="group" aria-label="شرائح التصنيفات">
+    <button type="button" class="chip" data-category="popular" aria-pressed="false">الأكثر طلباً</button>
+    <button type="button" class="chip" data-category="featured" aria-pressed="false">المميز</button>
+    <button type="button" class="chip" data-category="new" aria-pressed="false">عروض جديدة</button>
+    <button type="button" class="chip" data-category="apps" aria-pressed="false">التطبيقات</button>
+    <button type="button" class="chip" data-category="digital" aria-pressed="false">المنتجات الرقمية</button>
+    <button type="button" class="chip" data-category="direct" aria-pressed="false">شحن مباشر</button>
+    <button type="button" class="chip" data-category="gift" aria-pressed="false">بطاقات الهدايا</button>
+  </div>
+  <div class="catalog-controls home-controls" aria-label="الترتيب والتصنيفات ووضع السعر">
+    <div class="price-mode">
+      <span class="pm-label">وضع السعر:</span>
+      <span class="pm-switch" role="group" aria-label="وضع السعر">
+        <button type="button" class="pm-btn" data-mode="normal" aria-pressed="true">السعر العادي</button>
+        <button type="button" class="pm-btn flexy" data-mode="flexy" aria-pressed="false">📞 بالفليكسي</button>
+      </span>
+      <span class="pm-note pm-note-global">مثال: eFootball 100 كوينز بـ250 دج عادي، وبـ270 دج بالفليكسي.</span>
+    </div>
+    <div class="sort-row">
+      <label for="sortSelect">ترتيب:</label>
+      <select class="sort" id="sortSelect" aria-label="ترتيب الألعاب والتطبيقات">
+        <option value="popular">الأكثر مبيعاً</option>
+        <option value="newest">الأحدث</option>
+        <option value="cheap">السعر تصاعدي</option>
+        <option value="expensive">السعر تنازلي</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <!-- how -->
+  <div class="sec-head"><div><h2>كيفاش تخدم؟</h2><p>ثلاث خطوات برك، والشحن يوصلك لحسابك.</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>اختر اللعبة والباقة</h3>
+      <p>اختر اللعبة، ومن بعد الباقة ولا الميزة الخاصة اللي تناسبك: باتل باس، عضوية أسبوعية ولا شهرية… ودخل الـ ID تاع اللاعب بدقة. إيفوتبول موبايل (بالحساب) ما يحتاج حتى ID ولا معلومة شخصية: تخلّص أولاً، تنتظر دورك، والمحل يبعث لك رابط صفحة دخول KONAMI.</p></div>
+    <div class="step"><div class="num">2</div><h3>خلّص بالطريقة اللي تناسبك</h3>
+      <p>أكد الطلب ويخرج لك كود الطلب. خلّص بالبريدي موب، البطاقة الذهبية، بطاقة CIB / الذهبية (SATIM)، CCP ولا Flexy، واحتفظ بوصل الدفع.</p></div>
+    <div class="step"><div class="num">3</div><h3>ابعث الوصل واستلم الشحن</h3>
+      <p>ابعث وصل الدفع مع كود الطلب في تيليجرام عبر البوت، ونشحنو لك حسابك مباشرة. أغلب الطلبات تكمل في دقائق.</p></div>
+  </div>
+
+  <!-- payment -->
+  <div class="sec-head"><div><h2>طرق الدفع</h2><p>الدفع من الجزائر، بالدينار، بلا بطاقة أجنبية.</p></div></div>
+  <div class="pay-grid" id="payGrid"></div>
+</div>
+
+<!-- ================= PRICES ================= -->
+<div id="view-prices" hidden>
+  <div class="sec-head"><div><h2>الأسعار</h2>
+    <p>كل الـ73 مدخل: 71 لعبة + تيك توك + تيليجرام، بسعر البداية العادي وبسعر الفليكسي. اضغط على أي مدخل باش تشوف كل العروض تاعو. السعر بالفليكسي أغلى شوية من السعر العادي.</p></div>
+    <button type="button" class="btn ghost" data-goto="home">رجوع للرئيسية</button>
+  </div>
+  <div class="catalog-controls" aria-label="وضع السعر في صفحة الأسعار">
+    <div class="price-mode">
+      <span class="pm-label">وضع السعر:</span>
+      <span class="pm-switch" role="group" aria-label="وضع السعر في الأسعار">
+        <button type="button" class="pm-btn" data-mode="normal" aria-pressed="true">السعر العادي</button>
+        <button type="button" class="pm-btn flexy" data-mode="flexy" aria-pressed="false">📞 بالفليكسي</button>
+      </span>
+      <span class="pm-note pm-note-global">مثال: eFootball 100 كوينز بـ250 دج عادي، وبـ270 دج بالفليكسي.</span>
+    </div>
+    <div id="pricesPayDetail"></div>
+  </div>
+  <div id="pricesList"></div>
+</div>
+
+<!-- ================= ORDERS ================= -->
+<div id="view-orders" hidden>
+  <div class="sec-head"><div><h2>طلباتي</h2><p>الطلبات اللي درتها في هذي الجلسة، مع كود كل طلب وحالتو.</p></div></div>
+  <div id="ordersList"></div>
+</div>
+
+<!-- ================= WALLET ================= -->
+<div id="view-wallet" hidden>
+  <div class="wallet-card">
+    <span class="lbl">رصيدي الحالي</span>
+    <div class="big" id="walletBalance">0 دج</div>
+    <p>اشحن رصيدك مرة وحدة بالبريدي موب، الذهبية، بطاقة CIB / الذهبية (SATIM)، CCP ولا Flexy، ومن بعد اطلب أي لعبة بسرعة. الرصيد يتفعّل بعد ما يوصلنا وصل الدفع ونأكدو الطلب.</p>
+  </div>
+
+  <div class="panel" id="depositPanel">
+    <h3>إيداع — اشحن رصيدك</h3>
+    <p>اختر المبلغ وطريقة الدفع، ويخرج لك كود طلب مع تعليمات الدفع. الإيداع بـBaridiMob يبدا من 500 دج ويتفعّل تلقائياً بعد التأكيد، وتعبئة الرصيد بـFlexy يتخصم منها 13%، يعني تدفع أكثر من الرصيد اللي يوصلك.</p>
+    <div class="amt-row" id="amtRow"></div>
+    <div class="two" style="margin-top:14px">
+      <div class="field">
+        <label for="customAmt">ولا دخل مبلغ آخر (دج)</label>
+        <input id="customAmt" type="number" min="30" step="10" inputmode="numeric" placeholder="مثال: 750">
+      </div>
+      <div class="field">
+        <label for="walletName">اسمك ولا رقم هاتفك</label>
+        <input id="walletName" type="text" placeholder="باش نعرفو الطلب تاع شكون">
+      </div>
+    </div>
+    <h4 style="margin:20px 0 10px;font-family:Cairo,sans-serif">طريقة الدفع</h4>
+    <div class="pay-opts" id="walletPayOpts"></div>
+    <div id="walletPayDetail"></div>
+    <div class="err" id="walletErr" role="alert"></div>
+    <button type="button" class="btn" id="walletBtn" style="width:100%;min-height:55px;font-size:1.1rem;margin-top:8px">اطلب شحن الرصيد</button>
+    <div id="walletNotice"></div>
+  </div>
+
+
+  <div class="panel" id="transferPanel">
+    <h3>تحويل الرصيد</h3>
+    <p>حوّل من رصيدك لصاحبك في المتجر بالـ ID تاعو ولا اسم المستخدم في تيليجرام. التحويل يتأكد عبر البوت بعد مراجعة رصيدك.</p>
+    <div class="two">
+      <div class="field">
+        <label for="transferTo">ID المستلم ولا اسم المستخدم</label>
+        <input id="transferTo" type="text" placeholder="مثال: 123456789 ولا @username" dir="ltr" style="text-align:left">
+      </div>
+      <div class="field">
+        <label for="transferAmt">المبلغ (دج)</label>
+        <input id="transferAmt" type="number" min="100" step="50" inputmode="numeric" placeholder="مثال: 500">
+      </div>
+    </div>
+    <div class="err" id="transferErr" role="alert"></div>
+    <button type="button" class="btn violet" id="transferBtn" style="width:100%;min-height:53px;margin-top:6px">اطلب التحويل</button>
+    <div id="transferNotice"></div>
+  </div>
+
+  <div class="panel" id="earnPanel">
+    <h3>اربح — ادعُ صحابك</h3>
+    <p>شارك معرّفك مع صحابك، وكي يطلبو من المتجر ويذكرو معرّفك في البوت، تربح رصيد في حسابك. قيمة الربح تتحدد في بوت تيليجرام <b dir="ltr">@ashhenli_bot</b>.</p>
+    <div class="myid-box">
+      <span>معرّفي:</span><span class="id" id="earnMyId">—</span>
+      <button type="button" class="btn ghost" id="copyInviteBtn" style="min-height:46px;margin-inline-start:auto">انسخ دعوتي</button>
+    </div>
+    <div class="saved-note" id="inviteNote" role="status"></div>
+  </div>
+
+  <div class="panel" id="historyPanel">
+    <h3>السجل</h3>
+    <p>طلباتك ومعاملاتك في هذي الجلسة: إيداع، تحويل، وشحن ألعاب وخدمات.</p>
+    <div id="historyList"></div>
+  </div>
+
+  <div class="sec-head"><div><h2>طرق الدفع المتوفرة</h2></div></div>
+  <div class="pay-grid" id="payGrid2"></div>
+
+</div>
+
+<!-- ================= SUPPORT ================= -->
+<div id="view-support" hidden>
+  <div class="support-hero">
+    <h2>الدعم — رانا هنا نعاونوك</h2>
+    <p>أسرع طريقة: بوت تيليجرام <b dir="ltr">@ashhenli_bot</b> يستقبل طلبك مباشرة. ابعث كود الطلب ووصل الدفع، ونردو عليك بالدارجة.</p>
+    <a class="btn" href="https://t.me/ashhenli_bot" target="_blank" rel="noopener" style="background:#fff;color:#0b5a7a;box-shadow:none">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      افتح بوت اشحنلي في تيليجرام
+    </a>
+  </div>
+
+
+  <div class="panel">
+    <h3>المساعد الذكي</h3>
+    <p>اسأل على الأسعار، الفليكسي، طرق الدفع ولا حالة الطلب، ويجاوبك مباشرة بالدارجة.</p>
+    <div class="chat-box" id="chatBox" aria-live="polite"></div>
+    <div class="quick-row" id="quickRow"></div>
+    <form class="chat-row" id="chatForm">
+      <input id="chatInput" type="text" placeholder="اكتب سؤالك هنا… مثال: شحال سعر فري فاير بالفليكسي؟" aria-label="سؤالك للمساعد الذكي" autocomplete="off">
+      <button type="submit" class="btn violet" style="min-height:52px">ابعث</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>معرّفي — My ID في المتجر</h3>
+    <p>هذا هو معرّفك في المتجر. ابعثو مع أي طلب ولا تذكرة دعم باش نعرفوك بسرعة.</p>
+    <div class="myid-box">
+      <span>معرّفي:</span><span class="id" id="supportMyId">—</span>
+      <button type="button" class="btn ghost" id="copyMyIdBtn" style="min-height:46px;margin-inline-start:auto">انسخ معرّفي</button>
+    </div>
+    <div class="saved-note" id="myIdNote" role="status"></div>
+    <div class="quick-row">
+      <a class="btn tg" href="https://t.me/ashhenli_bot" target="_blank" rel="noopener">تيليجرام @ashhenli_bot</a>
+      <button type="button" class="btn ghost" data-goto="orders">طلباتي</button>
+      <button type="button" class="btn ghost" data-goto="wallet">رصيدي</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>تذاكر الدعم</h3>
+    <p>عندك مشكل في طلب ولا دفع؟ افتح تذكرة هنا، ويخرج لك كود تذكرة تبعثو في البوت مع شرح المشكل.</p>
+    <div class="two">
+      <div class="field">
+        <label for="ticketSubject">موضوع التذكرة</label>
+        <select id="ticketSubject">
+          <option>مشكل في طلب شحن</option>
+          <option>مشكل في الدفع</option>
+          <option>غلطت في الـ ID</option>
+          <option>سؤال على الأسعار</option>
+          <option>موضوع آخر</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ticketCode">كود الطلب (إذا كاين)</label>
+        <input id="ticketCode" type="text" placeholder="DZ-XXXXXX" dir="ltr" style="text-align:left">
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="ticketMsg">اشرح المشكل</label>
+      <textarea id="ticketMsg" placeholder="اكتب واش صرا بالتفصيل…"></textarea>
+    </div>
+    <div class="err" id="ticketErr" role="alert"></div>
+    <button type="button" class="btn violet" id="ticketBtn" style="width:100%;min-height:53px">افتح تذكرة دعم</button>
+    <div id="ticketList"></div>
+  </div>
+
+  <div class="sec-head"><div><h2>شروحات وأسئلة تتكرر بزاف</h2></div></div>
+  <div class="panel" style="margin-top:0">
+    <h3>إيفوتبول موبايل (بالحساب) — الشرح الكامل</h3>
+    <p>الخطوات التسعة كيما في الفيديو، مع شرح «كيف يتم الشحن؟». ما ترسلش لا رابط لا إيميل لا كلمة سر: تخلّص أولاً، تنتظر دورك، والمحل يبعث لك رابط صفحة دخول KONAMI.</p>
+    <div id="supportEfGuide"></div>
+  </div>
+  <details><summary>شحال ياخذ الشحن من وقت؟</summary>
+    <p>بعد ما يوصلنا وصل الدفع وكود الطلب، أغلب الطلبات تتشحن في دقائق. في أوقات الذروة ولا مع بعض الألعاب تقدر تاخذ وقت أطول شوية، ونعلموك إذا صرا تأخير.</p></details>
+  <details><summary>تقدرو تشحنولي الباتل باس ولا عضوية؟</summary>
+    <p>واه. ادخل للعبة تاعك، وتلقى مع باقات العملة العروض الخاصة باللعبة: باتل باس، عضويات وبطاقات أسبوعية وشهرية، وميزات أخرى مع السعر العادي وسعر الفليكسي تاع كل وحدة. اختر اللي حبيتها وكمّل الطلب عادي بالـ ID تاعك. وتقدر تاني تبحث بكلمة «باتل باس» في خانة البحث باش تشوف الألعاب اللي فيها.</p></details>
+  <details><summary>واش تحتاجو مني باش تشحنولي؟</summary>
+    <p>في أغلب الألعاب غير الـ ID تاع اللاعب (وفي بعض الألعاب السيرفر ولا اسم المستخدم). أما إيفوتبول موبايل (بالحساب) فما نطلبو منك حتى معلومة: تخلّص أولاً، تنتظر دورك، والمحل يبعث لك رابط صفحة دخول KONAMI في البوت / صفحة الطلب، وانت تفتحو خلال 5 دقائق وتسجل الدخول بنفسك. ما نطلبوش كلمة السر أبداً، وإذا واحد طلبها منك باسم الموقع، ما تعطيهالوش.</p></details>
+  <details><summary>غلطت في الـ ID، واش ندير؟</summary>
+    <p>تواصل معانا مباشرة قبل ما يتشحن الطلب ونصححو الـ ID. إذا الشحن راح لحساب آخر بسبب ID غالط، ما نقدروش نرجعوه، على هذي تأكد مليح قبل التأكيد.</p></details>
+  <details><summary>كيفاش نخلّص بـ Flexy؟</summary>
+    <p>السعر بالفليكسي أغلى شوية من السعر العادي، والحجز تاعك يبقى محفوظ 15 دقيقة. كي تختار فليكسي في الطلب يظهر لك بوضوح: <b>📱 رقم الفليكسي: <span dir="ltr">0675528790</span></b> مع المبلغ بالضبط وكود الطلب DZ-. ابعث فليكسي [المبلغ] دج للرقم <span dir="ltr">0675528790</span>، ثم ابعث صورة الوصل مع كود الطلب في تيليغرام <b dir="ltr">@ashhenli_bot</b>.</p></details>
+  <details><summary>كيفاش نخلّص ببطاقة CIB / الذهبية (SATIM)؟</summary>
+    <p>اختر «💳 بطاقة CIB / الذهبية (SATIM)» في الطلب، ويظهر لك المبلغ بالضبط وكود الطلب DZ-. راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ [المبلغ] دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل مع كود الطلب في تيليغرام <b dir="ltr">@ashhenli_bot</b>. الرابط خاص بطلبك وينتهي بعد دقائق، فخلّص كي يوصلك، وما تشاركش الرقم السري تاع بطاقتك مع أي واحد.</p></details>
+  <details><summary>نقدر نخلّص بلا بطاقة ذهبية؟</summary>
+    <p>واه، تقدر تخلّص بالبريدي موب، بتحويل CCP، ولا بـ Flexy. اختر الطريقة اللي تناسبك وقت تأكيد الطلب.</p></details>
+  <details><summary>الأسعار ثابتة؟</summary>
+    <p>الأسعار المعروضة هي أسعار الباقات الحالية بالدينار، وتبدا من 70 دج. كل عرض عندو سعر عادي وسعر أغلى شوية بالفليكسي، وتقدر تبدل وضع السعر من داخل ورقة الطلب، وتشوف كل الأسعار في صفحة «الأسعار». تقدر تتبدل مع تبدل أسعار الشحن العالمية، والسعر اللي يتحسب لك هو المعروض وقت تأكيد الطلب.</p></details>
+  <details><summary>ما لقيتش لعبتي في القائمة</summary>
+    <p>ابحث عليها في خانة البحث، وإذا ما لقيتهاش ابعث لنا اسمها في بوت تيليجرام ونشوفو إذا نقدرو نشحنوها لك.</p></details>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>اشحنلي — شحن ألعاب وتطبيقات في الجزائر: بريدي موب، بطاقة ذهبية، بطاقة CIB / الذهبية (SATIM)، CCP، Flexy، رصيد المتجر.</span>
+    <span>هذا الموقع ماشي تابع لأي شركة ألعاب، وأسماء الألعاب ملك لأصحابها.</span>
+    <span>الأسعار أسعار بداية من 19 ديسمبر 2026، وقابلة للتعديل.</span>
+  </div>
+</footer>
+
+<a class="tg-float" href="https://t.me/ashhenli_bot" target="_blank" rel="noopener" aria-label="تواصل معانا في تيليجرام عبر بوت اشحنلي">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+</a>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottomnav" aria-label="التنقل الرئيسي">
+  <div class="bottomnav-in">
+    <button type="button" class="bnav" data-view="home" aria-current="page">
+      <span class="b-ico" aria-hidden="true">🏠</span>
+      الرئيسية
+    </button>
+    <button type="button" class="bnav" data-view="orders">
+      <span class="b-ico" aria-hidden="true">📦</span>
+      طلباتي
+      <span class="badge" id="ordersBadge" hidden>0</span>
+    </button>
+    <button type="button" class="bnav" data-view="wallet">
+      <span class="b-ico" aria-hidden="true">💰</span>
+      رصيدي
+    </button>
+    <button type="button" class="bnav" data-view="support">
+      <span class="b-ico sos" aria-hidden="true">SOS</span>
+      الدعم
+    </button>
+  </div>
+</nav>
+
+<!-- ===== ORDER SHEET ===== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+
+/* Telegram Mini App: expand to full height when opened inside Telegram. */
+try{
+  if(window.Telegram && window.Telegram.WebApp){
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+  }
+}catch(e){}
+
+/* ================= catalogue =================
+   Exactly the 73 ichhan entries, in ichhan order: 71 games + TikTok + Telegram.
+   Entry: [id, nameEN, nameAR, type, genre, currency, unit, idLabel, gradient, tag, imgId, groups]
+   Group: [label, kind("pkg"|"extra"), items]
+   Item:  [label, normalPriceDZD, flexyPriceDZD] — every Flexy price is written
+   out per offer (Flexy is MORE expensive than normal); there is no formula. */
+var GENRES = [
+  {id:"all", label:"الكل"},
+  {id:"battle", label:"باتل رويال"},
+  {id:"shooter", label:"شوتر"},
+  {id:"moba", label:"موبا"},
+  {id:"football", label:"كرة قدم"},
+  {id:"rpg", label:"RPG وأنمي"},
+  {id:"strategy", label:"استراتيجية"},
+  {id:"casual", label:"كاجوال ولودو"},
+  {id:"sandbox", label:"بناء وعالم مفتوح"}
+];
+
+var GAMES = [["efootball","eFootball Mobile","إي فوتبول موبايل","game","football","عملات Coins","كوينز","بالحساب — رابط صفحة الدخول يصلك بعد الدفع","#1447c8,#0a2566","الأكثر طلباً","efootball",[["باقات الكوينز Coins","pkg",[["100 كوينز",250,270],["300 كوينز",700,750],["500 كوينز",1150,1250],["1000 كوينز",2200,2400],["2000 كوينز",4300,4700],["3000 كوينز",6100,6600],["5000 كوينز",9700,10500],["10000 كوينز",18200,19600],["15000 كوينز",26900,29000]]],["تخفيض — مرة لكل حساب","extra",[["1500 كوينز – تخفيض",2200,2400],["190 كوينز – تخفيض",250,270],["800 كوينز – تخفيض",1150,1250]]],["ليجند وعروض خاصة","extra",[["ليجند",170,180],["سواريز + 50 كوينز",190,200],["كاسياس + 100 كوينز",550,600]]]]],["pubg","PUBG Mobile","ببجي موبايل","game","battle","شدات UC","UC","ID اللاعب (Character ID)","#f2a900,#8a5a00","الأكثر طلباً","pubg",[["باقات الشدات UC","pkg",[["60 UC",230,250],["300+25 UC",1050,1150],["600+60 UC",2000,2200],["1500+300 UC",5000,5400],["3000+850 UC",9700,10500],["6000+2100 UC",18900,20400],["12000+4200 UC",37200,40200],["18000+6300 UC",55200,59700],["24000+8400 UC",73200,79200],["30000+10500 UC",91200,98700]]],["عروض خاصة — Prime Plus","extra",[["Prime Plus — شهر",2000,2200],["Prime Plus — 3 أشهر",5200,5600],["Prime Plus — 12 شهر",18500,19900]]]]],["freefire","Free Fire","فري فاير","game","battle","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#ff7a18,#d81b3a","الأكثر طلباً","freefire",[["باقات الجواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]],["العضويات","extra",[["عضوية أسبوعية",500,550],["عضوية شهرية",2000,2200]]],["جواهر بالـ ID","pkg",[["100 جوهرة — بالـ ID",230,250],["310 جوهرة — بالـ ID",650,700],["520 جوهرة — بالـ ID",1050,1150],["1060 جوهرة — بالـ ID",2000,2200],["2180 جوهرة — بالـ ID",3900,4300],["5600 جوهرة — بالـ ID",9700,10500]]]]],["yallaludo","Yalla Ludo","يلا لودو","game","casual","جواهر Diamonds","جوهرة","ID اللاعب","#db2777,#500724","","yallaludo",[["باقات الجواهر Diamonds","pkg",[["10 جوهرة",70,80],["21 جوهرة",150,160],["60 جوهرة",370,400],["114 جوهرة",650,700],["240 جوهرة",1300,1400],["590 جوهرة",2900,3200],["1260 جوهرة",6000,6500],["2670 جوهرة",11900,12900],["5490 جوهرة",24000,26000]]],["عروض خاصة","extra",[["Newbie Pack",550,600],["Weekly Card — بطاقة أسبوعية",450,500],["Monthly Card — بطاقة شهرية",1750,1900],["Ludo Club",5450,5900],["1,000,000 ذهب",1850,2000]]]]],["mlbb","Mobile Legends","موبايل ليجندز","game","moba","جواهر Diamonds","جوهرة","ID اللاعب + السيرفر","#0f8fb8,#074a63","","mlbb",[["باقات الجواهر Diamonds","pkg",[["3 جوهرة",90,100],["5 جوهرة",150,160],["11 جوهرة",280,300],["22 جوهرة",550,600],["33 جوهرة",830,900],["56 جوهرة",1380,1500],["112 جوهرة",2650,2900],["219 جوهرة",5100,5500],["336 جوهرة",7600,8200],["570 جوهرة",12800,13800],["1163 جوهرة",25900,27900],["2195 جوهرة",48600,52400],["3688 جوهرة",81300,87800],["5532 جوهرة",121900,131700],["9288 جوهرة",203500,219800]]]]],["bloodstrike","Blood Strike — Global","بلود سترايك — العالمية","game","shooter","ذهب Gold","ذهب","ID اللاعب (UID)","#b91c1c,#450a0a","","bloodstrike",[["باقات الذهب Gold","pkg",[["100 ذهب",230,250],["300 ذهب",650,700],["500 ذهب",1000,1100],["1000 ذهب",1950,2100],["2000 ذهب",3800,4100],["5000 ذهب",9200,10000],["10000 ذهب",18200,19600]]],["عروض خاصة — Strike Pass","extra",[["Strike Pass",1350,1500],["Strike Pass Elite",2700,2900],["Strike Pass Elite Plus",5000,5400],["Starter Pack",450,500]]]]],["bloodstrikemena","Blood Strike — MENA","بلود سترايك — MENA","game","shooter","ذهب Gold","ذهب","ID اللاعب (UID)","#991b1b,#2a0606","","bloodstrike",[["باقات الذهب Gold","pkg",[["100 ذهب",230,250],["300 ذهب",650,700],["500 ذهب",1000,1100],["1000 ذهب",1950,2100],["2000 ذهب",3800,4100],["5000 ذهب",9200,10000],["10000 ذهب",18200,19600]]],["عروض خاصة — Strike Pass","extra",[["Strike Pass",1450,1600],["Strike Pass Elite",2950,3200],["Strike Pass Elite Plus",5300,5700],["Starter Pack",500,550]]]]],["whiteout","Whiteout Survival","وايت أوت سرفايفل","game","strategy","حزم وFrost Star","Frost Star","ID اللاعب (UID)","#0284c7,#082f49","","whiteout",[["حزم العروض","pkg",[["حزمة $0.99",280,300],["حزمة $1.99",550,600],["حزمة $2.99",830,900],["حزمة $4.99",1380,1500],["حزمة $9.99",2650,2900],["حزمة $19.99",5300,5700],["حزمة $29.99",7900,8500],["حزمة $49.99",13000,14000],["حزمة $99.99",26000,28000]]],["باقات Frost Star","pkg",[["80 Frost Star",280,300],["240 Frost Star",750,800],["500 Frost Star",1550,1700],["1000 Frost Star",2950,3200],["2000 Frost Star",5800,6300],["5000 Frost Star",14500,15600]]]]],["deltaforce","Delta Force","دلتا فورس","game","shooter","Delta Coins","Delta Coin","ID اللاعب (UID)","#3f6212,#1a2e05","","deltaforce",[["باقات Delta Coins","pkg",[["18 Delta Coins",90,100],["30 Delta Coins",150,160],["60 Delta Coins",280,300],["100 Delta Coins",450,500],["300 Delta Coins",1300,1400],["500 Delta Coins",2100,2300],["680 Delta Coins",2850,3100],["1000 Delta Coins",4150,4500],["1280 Delta Coins",5300,5700],["1680 Delta Coins",6900,7400],["3280 Delta Coins",13300,14400],["6480 Delta Coins",26300,28400]]]]],["stumbleguys","Stumble Guys","ستامبل غايز","game","casual","جواهر Gems","جوهرة","ID اللاعب","#f97316,#9a3412","","stumbleguys",[["باقات الجواهر Gems","pkg",[["40 جوهرة",190,200],["80 جوهرة",370,400],["100 جوهرة",450,500],["250 جوهرة",1100,1200],["500 جوهرة",2100,2300],["800 جوهرة",3300,3600],["1000 جوهرة",4150,4500],["1600 جوهرة",6600,7100],["2000 جوهرة",8150,8800],["5000 جوهرة",20300,21900],["10000 جوهرة",40500,43700]]]]],["honorofkings","Honor of Kings","هونر أوف كينغز","game","moba","Tokens","Token","ID اللاعب (UID)","#7c3aed,#2e1065","","honorofkings",[["باقات Tokens","pkg",[["16 Tokens",90,100],["80 Tokens",370,400],["240 Tokens",1050,1150],["400 Tokens",1700,1850],["800 Tokens",3300,3600],["1200 Tokens",4900,5300],["2400 Tokens",9700,10500],["4000 Tokens",16000,17300],["8000 Tokens",31900,34400]]],["عروض خاصة — البطاقات","extra",[["Weekly Card — بطاقة أسبوعية",370,400],["Weekly Card Plus",700,750],["Monthly Card — بطاقة شهرية",1380,1500],["Monthly Card Plus",2750,3000]]]]],["sausageman","Sausage Man","سوسج مان","game","battle","Candy","Candy","ID اللاعب (UID)","#ec4899,#831843","","sausageman",[["باقات Candy","pkg",[["60 Candy",230,250],["300+40 Candy",1050,1150],["680+80 Candy",2200,2400],["1280+180 Candy",3900,4300],["1980+280 Candy",6100,6600],["3280+480 Candy",10000,10800],["6480+1000 Candy",19500,21000]]],["عروض خاصة — Season Pass والبطاقات","extra",[["Season Pass",1350,1500],["Season Pass (Elite)",3150,3400],["Weekly Card — بطاقة أسبوعية",500,550],["Monthly Card — بطاقة شهرية",1550,1700]]]]],["arenabreakout","Arena Breakout","أرينا بريك أوت","game","shooter","Bonds","Bond","ID اللاعب (UID)","#57534e,#1c1917","","arenabreakout",[["باقات Bonds","pkg",[["60 Bonds",230,250],["320 Bonds",1050,1150],["1020 Bonds",3250,3500],["2070 Bonds",6500,7000],["3200 Bonds",10000,10800],["6600 Bonds",20400,22000],["13500 Bonds",41200,44500]]]]],["supersus","Super Sus","سوبر ساس","game","casual","Gold Stars","نجمة ذهبية","ID اللاعب","#2563eb,#172554","","supersus",[["باقات Gold Stars","pkg",[["100 نجمة ذهبية",230,250],["310 نجمة ذهبية",650,700],["520 نجمة ذهبية",1050,1150],["1060 نجمة ذهبية",2000,2200],["2180 نجمة ذهبية",3900,4300],["5600 نجمة ذهبية",9700,10500]]]]],["genshin","Genshin Impact","غينشين إمباكت","game","rpg","Genesis Crystals","كريستال","UID اللاعب + السيرفر","#2aa198,#0d4f4a","","genshin",[["باقات Genesis Crystals","pkg",[["60 Genesis Crystals",230,250],["330 Genesis Crystals",1050,1150],["1090 Genesis Crystals",3300,3600],["2240 Genesis Crystals",6500,7000],["3880 Genesis Crystals",11100,12000],["8080 Genesis Crystals",22700,24500]]],["عروض خاصة — Welkin Moon","extra",[["Blessing of the Welkin Moon",1380,1500],["Blessing of the Welkin Moon ×2",2650,2900],["Blessing of the Welkin Moon ×3",3900,4300],["Blessing of the Welkin Moon ×4",5300,5700],["Blessing of the Welkin Moon ×5",6600,7100]]]]],["honkaistarrail","Honkai: Star Rail","هونكاي: ستار ريل","game","rpg","Oneiric Shards","شارد","UID اللاعب + السيرفر","#4338ca,#1e1b4b","","honkaistarrail",[["باقات Oneiric Shards","pkg",[["60 Oneiric Shards",230,250],["330 Oneiric Shards",1050,1150],["1090 Oneiric Shards",3300,3600],["2240 Oneiric Shards",6500,7000],["3880 Oneiric Shards",11100,12000],["8080 Oneiric Shards",22700,24500]]],["عروض خاصة — Express Supply Pass","extra",[["Express Supply Pass",1380,1500],["Express Supply Pass ×2",2650,2900],["Express Supply Pass ×3",3900,4300],["Express Supply Pass ×4",5300,5700]]]]],["zenless","Zenless Zone Zero","زينلس زون زيرو","game","rpg","Monochrome","Monochrome","UID اللاعب + السيرفر","#111827,#374151","","zenless",[["باقات Monochrome","pkg",[["60 Monochrome",230,250],["330 Monochrome",1050,1150],["1090 Monochrome",3300,3600],["2240 Monochrome",6500,7000],["3880 Monochrome",11100,12000],["8080 Monochrome",22700,24500]]],["عروض خاصة — Inter-Knot Membership","extra",[["Inter-Knot Membership",1380,1500],["Inter-Knot Membership ×2",2650,2900],["Inter-Knot Membership ×3",3900,4300]]]]],["wutheringwaves","Wuthering Waves","وذرينغ ويفز","game","rpg","Lunite","Lunite","UID اللاعب + السيرفر","#0e7490,#083344","","wutheringwaves",[["باقات Lunite","pkg",[["60 Lunite",230,250],["330 Lunite",1050,1150],["1090 Lunite",3300,3600],["2240 Lunite",6500,7000],["3880 Lunite",11100,12000],["8080 Lunite",22700,24500]]],["عروض خاصة — Lunite Subscription","extra",[["Lunite Subscription",1380,1500],["Lunite Subscription ×2",2650,2900],["Lunite Subscription ×3",3900,4300],["Lunite Subscription ×4",5300,5700]]]]],["magicchess","Magic Chess: Go Go","ماجيك تشيس: غو غو","game","strategy","جواهر Diamonds","جوهرة","ID اللاعب + السيرفر","#6d28d9,#2e1065","","",[["باقات الجواهر Diamonds","pkg",[["10 جوهرة",85,90],["25 جوهرة",190,200],["50 جوهرة",370,400],["150 جوهرة",1050,1150],["250 جوهرة",1750,1900],["500 جوهرة",3300,3600],["750 جوهرة",5000,5400],["1500 جوهرة",9700,10500]]]]],["kingshot","Kingshot","كينغ شوت","game","strategy","حزم العروض","حزمة","ID اللاعب (UID)","#b45309,#451a03","","kingshot",[["حزم العروض","pkg",[["حزمة $0.99",280,300],["حزمة $1.99",550,600],["حزمة $2.99",830,900],["حزمة $4.99",1380,1500],["حزمة $9.99",2650,2900],["حزمة $19.99",5300,5700],["حزمة $29.99",7900,8500],["حزمة $49.99",13000,14000],["حزمة $99.99",26000,28000]]]]],["stateofsurvival","State of Survival","ستيت أوف سرفايفل","game","strategy","Biocaps","Biocap","ID اللاعب / رقم الولاية","#991b1b,#2a0606","","stateofsurvival",[["باقات Biocaps","pkg",[["100 Biocaps",230,250],["310 Biocaps",650,700],["520 Biocaps",1050,1150],["1060 Biocaps",2000,2200],["2180 Biocaps",3900,4300],["5600 Biocaps",9700,10500]]],["عروض خاصة — البطاقات والامتيازات","extra",[["Privilege Card — 30 يوم",3250,3500],["Weekly Card — بطاقة أسبوعية",1100,1200],["Monthly Card — بطاقة شهرية",3900,4200],["Settler Privileges — 30 يوم",6700,7200],["Settler Privileges — 90 يوم",17200,18600]]]]],["puzzlesurvival","Puzzles & Survival","بازلز آند سرفايفل","game","strategy","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#0f766e,#042f2e","","",[["باقات الجواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["farlight84","Farlight 84","فارلايت 84","game","battle","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#0891b2,#164e63","","farlight84",[["باقات الجواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]],["عروض خاصة","extra",[["VIP",280,300]]]]],["identityv","Identity V","آيدنتيتي V","game","casual","Echoes","Echo","ID اللاعب (UID)","#312e81,#0f0d2e","","identityv",[["باقات Echoes","pkg",[["80 Echoes",230,250],["240 Echoes",650,700],["400 Echoes",1050,1150],["1000 Echoes",2600,2800]]]]],["arenaofvalor","Arena of Valor","أرينا أوف فالور","game","moba","Vouchers","قسيمة","ID اللاعب / اسم الحساب","#1d4ed8,#172554","","arenaofvalor",[["باقات Vouchers","pkg",[["50 Vouchers",230,250],["150 Vouchers",650,700],["250 Vouchers",1050,1150],["500 Vouchers",2000,2200],["1000 Vouchers",3900,4300],["2500 Vouchers",9700,10500]]]]],["lordsmobile","Lords Mobile","لوردز موبايل","game","strategy","جواهر Diamonds","جوهرة","IGG ID","#854d0e,#422006","","lordsmobile",[["باقات الجواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["eggyparty","Eggy Party","إيغي بارتي","game","casual","Eggy Coins","عملة","ID اللاعب","#facc15,#a16207","","eggyparty",[["باقات Eggy Coins","pkg",[["6 Eggy Coins",230,250],["30 Eggy Coins",1050,1150],["68 Eggy Coins",2300,2500],["198 Eggy Coins",6500,7000],["328 Eggy Coins",10600,11500],["648 Eggy Coins",20800,22500],["968 Eggy Coins",31000,33500],["1288 Eggy Coins",41200,44500],["6480 Eggy Coins",207000,224000]]]]],["wherewindsmeet","Where Winds Meet","وير ويندز ميت","game","rpg","Echo Jade","Echo Jade","ID اللاعب (UID)","#166534,#052e16","","",[["باقات Echo Jade","pkg",[["60 Echo Jade",230,250],["300 Echo Jade",1050,1150],["980 Echo Jade",3300,3600],["1980 Echo Jade",6500,7000],["3280 Echo Jade",10600,11500]]]]],["oxide","Oxide: Survival Island","أوكسايد: جزيرة النجاة","game","sandbox","Oxide Coins","عملة","ID اللاعب (UID)","#3f6212,#1a2e05","","",[["باقات Oxide Coins","pkg",[["100 Oxide Coins",230,250],["310 Oxide Coins",650,700],["520 Oxide Coins",1050,1150],["1060 Oxide Coins",2000,2200]]]]],["blockmango","Blockman Go","بلوكمان غو","game","sandbox","Gcubes","Gcube","ID اللاعب (UID)","#ea580c,#431407","","",[["باقات Gcubes","pkg",[["100 Gcubes",230,250],["310 Gcubes",650,700],["520 Gcubes",1050,1150],["1060 Gcubes",2000,2200],["2180 Gcubes",3900,4300],["5600 Gcubes",9700,10500]]],["عروض خاصة","extra",[["Blockman Go VIP",1200,1300]]]]],["marvelrivals","Marvel Rivals","مارفل رايفلز","game","shooter","Lattice","Lattice","ID اللاعب / اسم الحساب","#b91c1c,#1e3a8a","","marvelrivals",[["باقات Lattice","pkg",[["100 Lattice",230,250],["500 Lattice",1050,1150],["1000 Lattice",2000,2200],["2000 Lattice",3900,4300],["5000 Lattice",9700,10500],["10000 Lattice",19500,21000]]],["عروض خاصة — Luxury Battle Pass","extra",[["Luxury Battle Pass — Season 5",2650,2900],["Luxury Battle Pass — Season 6",2650,2900],["Luxury Battle Pass — Season 7",2650,2900]]]]],["animebattlearena","Anime Battle Arena","أنمي باتل أرينا","game","rpg","Gems","جوهرة","اسم المستخدم (Username)","#db2777,#500724","","",[["باقات Gems","pkg",[["300 Gems",230,250],["680 Gems",450,500],["1280 Gems",830,900],["1980 Gems",1250,1350],["3280 Gems",2000,2200],["6480 Gems",3900,4300],["19980 Gems",12000,13000],["49980 Gems",29600,32000]]]]],["asphalt","Asphalt 9: Legends","أسفلت 9: ليجندز","game","casual","Tokens","Token","ID اللاعب (Player ID)","#dc2626,#450a0a","","asphalt",[["باقات Tokens","pkg",[["10 Tokens",230,250],["25 Tokens",550,600],["40 Tokens",880,950],["75 Tokens",1600,1750],["150 Tokens",3250,3500],["300 Tokens",6300,6800],["575 Tokens",11900,12800],["850 Tokens",17400,18800],["1500 Tokens",30500,32900]]]]],["pixelgun3d","Pixel Gun 3D","بيكسل غن 3D","game","shooter","Gems","جوهرة","ID اللاعب","#65a30d,#1a2e05","","pixelgun3d",[["باقات Gems","pkg",[["30 Gems",230,250],["130 Gems",930,1000],["250 Gems",1750,1900],["600 Gems",4100,4400],["850 Gems",5750,6200],["1300 Gems",8800,9500],["1900 Gems",12900,13900],["3500 Gems",23700,25600],["5900 Gems",40000,43200]]]]],["sky","Sky: Children of the Light","سكاي: أطفال النور","game","sandbox","Candles شموع","شمعة","ID اللاعب / اسم الحساب","#38bdf8,#0c4a6e","","sky",[["باقات الشموع Candles","pkg",[["6 شمعة",230,250],["14 شمعة",450,500],["30 شمعة",930,1000],["70 شمعة",2000,2200],["140 شمعة",3900,4300],["200 شمعة",5600,6100],["300 شمعة",8300,9000]]]]],["afkjourney","AFK Journey","AFK جيرني","game","rpg","Dragon Crystals","كريستال","ID اللاعب (UID)","#059669,#022c22","","afkjourney",[["باقات Dragon Crystals","pkg",[["80 Dragon Crystals",230,250],["240 Dragon Crystals",650,700],["500 Dragon Crystals",1300,1400],["1000 Dragon Crystals",2600,2800],["2000 Dragon Crystals",5000,5400],["5000 Dragon Crystals",12200,13200],["10000 Dragon Crystals",24000,26000]]],["عروض خاصة","extra",[["Noble Path",2000,2200],["Deluxe Monthly Card",2300,2500],["Monthly Card — بطاقة شهرية",550,600]]]]],["modernwarships","Modern Warships","مودرن وورشيبس","game","shooter","Gold ذهب","ذهب","ID اللاعب (UID)","#0a4d8f,#062c54","","modernwarships",[["باقات الذهب Gold","pkg",[["500 ذهب",230,250],["1200 ذهب",550,600],["2500 ذهب",1100,1200],["5000 ذهب",2100,2300],["10000 ذهب",4150,4500],["25000 ذهب",10000,10800],["50000 ذهب",19800,21400]]],["عروض خاصة — Battle Pass وبريميوم","extra",[["Battle Pass",1650,1800],["Premium Account — 7 أيام",650,700],["Premium Account — 30 يوم",1950,2100]]]]],["destinyrising","Destiny: Rising","ديستني: رايزينغ","game","shooter","Lumens","Lumen","ID اللاعب (UID)","#6d28d9,#2e1065","","destinyrising",[["باقات Lumens","pkg",[["60 Lumens",230,250],["300 Lumens",1050,1150],["980 Lumens",3300,3600],["1980 Lumens",6500,7000],["3280 Lumens",10600,11500],["6480 Lumens",20800,22400],["12960 Lumens",41100,44400],["19440 Lumens",61500,66400]]]]],["rainbowsixmobile","Rainbow Six Mobile","رينبو سيكس موبايل","game","shooter","R6 Credits","R6 Credit","ID اللاعب / Ubisoft ID","#334155,#020617","","rainbowsixmobile",[["باقات R6 Credits","pkg",[["160 R6 Credits",230,250],["520 R6 Credits",650,700],["1050 R6 Credits",1300,1400]]]]],["modernstrike","Modern Strike Online","مودرن سترايك أونلاين","game","shooter","Gold ذهب","ذهب","ID اللاعب","#4d7c0f,#1a2e05","","modernstrike",[["باقات الذهب Gold","pkg",[["80 ذهب",230,250],["400 ذهب",1050,1150],["900 ذهب",2300,2500],["2000 ذهب",5000,5400]]]]],["mechabreak","Mecha Break","ميكا بريك","game","shooter","Corite","Corite","ID اللاعب (UID)","#0e7490,#083344","","",[["باقات Corite","pkg",[["60 Corite",230,250],["300 Corite",1050,1150],["980 Corite",3300,3600]]]]],["dunkcity","Dunk City Dynasty","دانك سيتي داينستي","game","casual","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#ea580c,#7c2d12","","",[["باقات الجواهر Diamonds","pkg",[["60 جوهرة",230,250],["300 جوهرة",1050,1150],["980 جوهرة",3300,3600],["1980 جوهرة",6500,7000],["3280 جوهرة",10600,11500]]]]],["mlbadventure","Mobile Legends: Adventure","موبايل ليجندز: أدفنتشر","game","rpg","جواهر Diamonds","جوهرة","ID اللاعب + السيرفر","#0f8fb8,#074a63","","",[["باقات الجواهر Diamonds","pkg",[["80 جوهرة",230,250],["250 جوهرة",650,700],["500 جوهرة",1300,1400],["1000 جوهرة",2600,2800],["2000 جوهرة",5000,5400],["5000 جوهرة",12200,13200],["10000 جوهرة",24000,26000]]]]],["crossout","Crossout Mobile","كروس آوت موبايل","game","shooter","Coins","عملة","ID اللاعب (UID)","#57534e,#1c1917","","",[["باقات Coins","pkg",[["20 Coins",230,250],["60 Coins",650,700],["150 Coins",1550,1700],["300 Coins",3050,3300],["600 Coins",6000,6500],["1500 Coins",15000,16200]]]]],["cats","CATS: Crash Arena Turbo Stars","كاتس: كراش أرينا","game","casual","Gems","جوهرة","ID اللاعب (UID)","#f59e0b,#b45309","","",[["باقات Gems","pkg",[["50 Gems",230,250],["150 Gems",650,700],["250 Gems",1050,1150],["500 Gems",2000,2200],["1000 Gems",3900,4300],["2500 Gems",9700,10500]]]]],["stormshot","Stormshot","ستورم شوت","game","strategy","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#0a4d8f,#062c54","","",[["باقات جواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["theants","The Ants: Underground Kingdom","ذا آنتس: مملكة تحت الأرض","game","strategy","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#65a30d,#365314","","",[["باقات جواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["growtopia","Growtopia","غروتوبيا","game","sandbox","Gems","جوهرة","اسم اللاعب (GrowID)","#16a34a,#052e16","","growtopia",[["باقات Gems","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["fragpro","FRAG Pro Shooter","فراغ برو شوتر","game","shooter","جواهر Diamonds","جوهرة","ID اللاعب","#ea580c,#431407","","fragpro",[["باقات جواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["pubgnewstate","PUBG: New State","ببجي: نيو ستيت","game","battle","NC","NC","ID اللاعب","#0f766e,#042f2e","","pubgnewstate",[["باقات NC","pkg",[["100 NC",230,250],["310 NC",650,700],["520 NC",1050,1150],["1060 NC",2000,2200],["2180 NC",3900,4300],["5600 NC",9700,10500]]]]],["ageofempires","Age of Empires Mobile","إيج أوف إمبايرز موبايل","game","strategy","Empire Coins","عملة","ID اللاعب (UID)","#92400e,#451a03","","ageofempires",[["باقات Empire Coins","pkg",[["100 عملة",230,250],["310 عملة",650,700],["520 عملة",1050,1150],["1060 عملة",2000,2200],["2180 عملة",3900,4300],["5600 عملة",9700,10500]]]]],["devilmaycry","Devil May Cry: Peak of Combat","ديفل ماي كراي: بيك أوف كومبات","game","rpg","Gems","جوهرة","ID اللاعب (UID)","#7f1d1d,#1c0a0a","","",[["باقات Gems","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["bulletecho","Bullet Echo","بوليت إيكو","game","shooter","Gold ذهب","ذهب","ID اللاعب","#7c2d12,#2a0d04","","bulletecho",[["باقات Gold ذهب","pkg",[["100 ذهب",230,250],["310 ذهب",650,700],["520 ذهب",1050,1150],["1060 ذهب",2000,2200],["2180 ذهب",3900,4300],["5600 ذهب",9700,10500]]]]],["captaintsubasa","Captain Tsubasa: Ace","كابتن تسوباسا: إيس","game","football","Dream Balls","Dream Ball","ID اللاعب (UID)","#1447c8,#0a2566","","",[["باقات Dream Balls","pkg",[["100 Dream Ball",230,250],["310 Dream Ball",650,700],["520 Dream Ball",1050,1150],["1060 Dream Ball",2000,2200],["2180 Dream Ball",3900,4300],["5600 Dream Ball",9700,10500]]]]],["tomandjerry","Tom and Jerry: Chase","توم وجيري: تشيس","game","casual","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#2563eb,#b91c1c","","",[["باقات جواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["divisionresurgence","The Division Resurgence","ذا ديفيجن ريسيرجنس","game","shooter","Gold ذهب","ذهب","ID اللاعب (UID)","#334155,#020617","","",[["باقات Gold ذهب","pkg",[["100 ذهب",230,250],["310 ذهب",650,700],["520 ذهب",1050,1150],["1060 ذهب",2000,2200],["2180 ذهب",3900,4300],["5600 ذهب",9700,10500]]]]],["eveechoes","EVE Echoes","إيف إيكووز","game","strategy","PLEX","PLEX","اسم الشخصية / الحساب","#1e40af,#020617","","eveechoes",[["باقات PLEX","pkg",[["100 PLEX",230,250],["310 PLEX",650,700],["520 PLEX",1050,1150],["1060 PLEX",2000,2200],["2180 PLEX",3900,4300],["5600 PLEX",9700,10500]]]]],["acecraft","AceCraft","إيس كرافت","game","casual","Gems","جوهرة","ID اللاعب (UID)","#0891b2,#164e63","","",[["باقات Gems","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["swordofjustice","Sword of Justice","سورد أوف جاستس","game","rpg","Jade","Jade","ID اللاعب (UID)","#0f766e,#042f2e","","",[["باقات Jade","pkg",[["100 Jade",230,250],["310 Jade",650,700],["520 Jade",1050,1150],["1060 Jade",2000,2200],["2180 Jade",3900,4300],["5600 Jade",9700,10500]]]]],["infinitelagrange","Infinite Lagrange","إنفينيت لاغرانج","game","strategy","Proxima Coins","عملة","ID اللاعب (UID)","#1e3a8a,#0a2566","","",[["باقات Proxima Coins","pkg",[["100 عملة",230,250],["310 عملة",650,700],["520 عملة",1050,1150],["1060 عملة",2000,2200],["2180 عملة",3900,4300],["5600 عملة",9700,10500]]]]],["gunsofglory","Guns of Glory","غانز أوف غلوري","game","strategy","Gold ذهب","ذهب","ID اللاعب (UID)","#854d0e,#422006","","",[["باقات Gold ذهب","pkg",[["100 ذهب",230,250],["310 ذهب",650,700],["520 ذهب",1050,1150],["1060 ذهب",2000,2200],["2180 ذهب",3900,4300],["5600 ذهب",9700,10500]]]]],["springvalley","Spring Valley","سبرينغ فالي","game","casual","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#16a34a,#052e16","","",[["باقات جواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["warspear","Warspear Online","وارسبير أونلاين","game","rpg","Miracle Coins","عملة","اسم الحساب / الشخصية","#4338ca,#1e1b4b","","",[["باقات Miracle Coins","pkg",[["100 عملة",230,250],["310 عملة",650,700],["520 عملة",1050,1150],["1060 عملة",2000,2200],["2180 عملة",3900,4300],["5600 عملة",9700,10500]]]]],["aceracer","Ace Racer","إيس ريسر","game","casual","Tokens","Token","ID اللاعب (UID)","#dc2626,#450a0a","","",[["باقات Tokens","pkg",[["100 Token",230,250],["310 Token",650,700],["520 Token",1050,1150],["1060 Token",2000,2200],["2180 Token",3900,4300],["5600 Token",9700,10500]]]]],["t3arena","T3 Arena","تي 3 أرينا","game","shooter","T-Gems","جوهرة","ID اللاعب (UID)","#7c3aed,#2e1065","","",[["باقات T-Gems","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["heroesevolved","Heroes Evolved","هيروز إيفولفد","game","moba","Tokens","Token","ID اللاعب (UID)","#b45309,#451a03","","",[["باقات Tokens","pkg",[["100 Token",230,250],["310 Token",650,700],["520 Token",1050,1150],["1060 Token",2000,2200],["2180 Token",3900,4300],["5600 Token",9700,10500]]]]],["mirage","Mirage: Perfect Skyline","ميراج: بيرفكت سكاي لاين","game","rpg","جواهر Diamonds","جوهرة","ID اللاعب (UID)","#38bdf8,#0c4a6e","","",[["باقات جواهر Diamonds","pkg",[["100 جوهرة",230,250],["310 جوهرة",650,700],["520 جوهرة",1050,1150],["1060 جوهرة",2000,2200],["2180 جوهرة",3900,4300],["5600 جوهرة",9700,10500]]]]],["dragonheir","Dragonheir: Silent Gods","دراغونهير: سايلنت غودز","game","rpg","Heliolite","Heliolite","ID اللاعب (UID)","#991b1b,#2a0606","","",[["باقات Heliolite","pkg",[["100 Heliolite",230,250],["310 Heliolite",650,700],["520 Heliolite",1050,1150],["1060 Heliolite",2000,2200],["2180 Heliolite",3900,4300],["5600 Heliolite",9700,10500]]]]],["overmortal","Overmortal","أوفرمورتال","game","rpg","Jade","Jade","ID اللاعب (UID)","#059669,#022c22","","",[["باقات Jade","pkg",[["100 Jade",230,250],["310 Jade",650,700],["520 Jade",1050,1150],["1060 Jade",2000,2200],["2180 Jade",3900,4300],["5600 Jade",9700,10500]]]]],["ageofmagic","Age of Magic","إيج أوف ماجيك","game","rpg","Gold ذهب","ذهب","ID اللاعب (UID)","#6d28d9,#2e1065","","",[["باقات Gold ذهب","pkg",[["100 ذهب",230,250],["310 ذهب",650,700],["520 ذهب",1050,1150],["1060 ذهب",2000,2200],["2180 ذهب",3900,4300],["5600 ذهب",9700,10500]]]]],["revengeofsultans","Revenge of Sultans","ريفينج أوف سلطانز","game","strategy","Gold ذهب","ذهب","ID اللاعب (UID)","#92400e,#451a03","","",[["باقات Gold ذهب","pkg",[["100 ذهب",230,250],["310 ذهب",650,700],["520 ذهب",1050,1150],["1060 ذهب",2000,2200],["2180 ذهب",3900,4300],["5600 ذهب",9700,10500]]]]],["tiktok","TikTok","تيك توك","app","casual","عملات Coins","عملة","اسم المستخدم في تيك توك (@)","#16161e,#3d0a2e","الأكثر طلباً","tiktok",[["باقات العملات Coins","pkg",[["30 عملة",140,150],["70 عملة",230,250],["100 عملة",320,350],["350 عملة",1000,1100],["700 عملة",2000,2200],["1400 عملة",3900,4300],["3500 عملة",9700,10500],["7000 عملة",19500,21000],["17500 عملة",48200,52000],["35000 عملة",96400,104000],["70000 عملة",192500,208000]]]]],["telegram","Telegram","تيليجرام","app","casual","نجوم Stars","نجمة","اسم المستخدم في تيليجرام (@)","#37aee2,#1565c0","الأكثر طلباً","telegram",[["باقات النجوم Stars","pkg",[["15 نجمة",110,120],["50 نجمة",320,350],["100 نجمة",650,700],["500 نجمة",2950,3200],["1000 نجمة",5900,6400],["2500 نجمة",14700,15900]]]]]];
+
+var HINTS = {
+  efootball:"ما تدخل حتى معلومة: تخلّص أولاً، تنتظر دورك، والمحل يبعث لك رابط صفحة دخول KONAMI. ما نطلبوش لا إيميل لا كلمة سر.",
+  freefire:"تلقاه تحت اسمك في البروفايل داخل اللعبة.",
+  pubg:"تلقاه في البروفايل، بجنب صورتك واسمك.",
+  mlbb:"الـ ID والسيرفر مع بعض، كيما يظهرو في البروفايل تاعك.",
+  magicchess:"الـ ID والسيرفر مع بعض، كيما يظهرو في البروفايل تاعك.",
+  mlbadventure:"الـ ID والسيرفر مع بعض، كيما يظهرو في البروفايل تاعك.",
+  genshin:"تلقاه في البروفايل، وكتب السيرفر مع الـ UID.",
+  honkaistarrail:"تلقاه في البروفايل، وكتب السيرفر مع الـ UID.",
+  zenless:"تلقاه في البروفايل، وكتب السيرفر مع الـ UID.",
+  wutheringwaves:"تلقاه في البروفايل، وكتب السيرفر مع الـ UID.",
+  tiktok:"اسم المستخدم بلا @، وتأكد بلي الحساب تاعك.",
+  telegram:"اسم المستخدم بلا @، والنجوم تتشحن على هذا الحساب."
+};
+
+function allItems(g){
+  var out = [];
+  g[11].forEach(function(gr){
+    gr[2].forEach(function(it){
+      out.push({group:gr[0], kind:gr[1], label:it[0], normal:it[1], flexy:it[2]});
+    });
+  });
+  return out;
+}
+function extrasOf(g){
+  return allItems(g).filter(function(it){ return it.kind==="extra"; });
+}
+function hasBattlePass(g){
+  return extrasOf(g).some(function(it){
+    return /pass/i.test(it.label) || it.label.indexOf("باتل باس")>-1;
+  });
+}
+
+/* ================= payment methods =================
+   Fixed payment details. They are shown to customers exactly as written
+   here and are never editable from the page. */
+var FLEXY_NUMBER = "0675528790";
+var PAY_RIP = "00799999002225289137";
+var PAY = {
+  baridi:{label:"بريدي موب", en:"BaridiMob", color:"#0a4d8f", desc:"RIP: 00799999002225289137",
+    card:"حوّل من تطبيق BaridiMob إلى RIP: 00799999002225289137، مع المبلغ بالضبط وكود الطلب DZ-، ثم ابعث صورة الوصل. الحد الأدنى لإيداع الرصيد 500 دج."},
+  dahabia:{label:"البطاقة الذهبية", en:"EDAHABIA / CIB", color:"#8a5c00", desc:"فوري عبر رابط دفع آمن",
+    card:"الدفع ببطاقة EDAHABIA ولا CIB يكون غير عبر رابط دفع آمن يصلك في البوت، مع المبلغ بالضبط وكود الطلب DZ-. ما تشاركش الرقم السري مع أي واحد."},
+  satim:{label:"💳 بطاقة CIB / الذهبية", en:"(SATIM)", color:"#0f766e", desc:"رابط دفع SATIM خاص بطلبك يبعثه صاحب المحل",
+    card:"راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ بالضبط — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل مع كود الطلب DZ-. الرابط خاص بطلبك وينتهي بعد دقائق."},
+  ccp:{label:"CCP", en:"حساب بريدي CCP", color:"#0b6e4f", desc:"RIP: 00799999002225289137 — مراجعة يدوية",
+    card:"حوّل إلى RIP: 00799999002225289137، مع المبلغ بالضبط وكود الطلب DZ-، ثم ابعث صورة الإيصال. المراجعة يدوية."},
+  flexy:{label:"Flexy فليكسي", en:"Flexy", color:"#7b1fa2", desc:"📱 رقم الفليكسي: 0675528790 — سعر أغلى شوية",
+    card:"📱 رقم الفليكسي: 0675528790. السعر بالفليكسي أغلى شوية من السعر العادي، وحجزك يبقى محفوظ 15 دقيقة، وتعبئة الرصيد عبر Flexy يتخصم منها 13%."},
+  balance:{label:"رصيد المتجر", en:"Store Balance", color:"#6d5cff", desc:"ادفع من رصيدك في المتجر",
+    card:"اشحن رصيدك مرة وحدة ومن بعد ادفع بيه أي طلب مباشرة، بلا ما تعاود التحويل كل مرة. الرصيد يتفعّل بعد تأكيد الإيداع عبر البوت."}
+};
+var PAY_ORDER = ["baridi","dahabia","satim","ccp","flexy","balance"];
+
+function payIcon(kind){
+  var paths = {
+    baridi:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/>',
+    dahabia:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/>',
+    satim:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/>',
+    ccp:'<path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M3 10l9-6 9 6Z"/>',
+    flexy:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/>',
+    balance:'<path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor" stroke="none"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[kind]+"</svg>";
+}
+
+/* ================= state / helpers ================= */
+var state = {
+  tab:"all", genre:"all", category:"all", query:"", sort:"popular", priceMode:"normal",
+  game:null, itemIndex:0, pay:"baridi", qty:1, currentOrderCode:null,
+  walletAmt:500, walletPay:"baridi", walletCode:null,
+  balance:0, orders:[], tickets:[], myId:null
+};
+/* Every offer carries its own normal and Flexy price in the catalogue;
+   Flexy is always the more expensive one. No derived prices anywhere. */
+function priceOfItem(it){ return state.priceMode==="flexy" ? it.flexy : it.normal; }
+function setPriceMode(mode){
+  state.priceMode = mode;
+  Array.prototype.forEach.call(document.querySelectorAll(".pm-btn[data-mode]"),function(b){
+    b.setAttribute("aria-pressed", String(b.dataset.mode===mode));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".pm-note-global"),function(note){
+    note.textContent = mode==="flexy"
+      ? "📱 رقم الفليكسي: "+FLEXY_NUMBER+" — راك تشوف أسعار الفليكسي، وهي أغلى شوية من العادية. مثال: eFootball 100 كوينز بـ270 دج بالفليكسي بدل 250 دج عادي."
+      : "مثال: eFootball 100 كوينز بـ250 دج عادي، وبـ270 دج بالفليكسي.";
+  });
+  renderGrid();
+  renderPrices();
+  renderPricesPayDetail();
+}
+/* ===== Telegram identity =====
+   Inside the Mini App, Telegram passes the customer in the launch params
+   (#tgWebAppData=... in the URL). Reading only
+   Telegram.WebApp.initDataUnsafe leaves "زائر" whenever telegram-web-app.js
+   is blocked, loads late, or the params arrive in the query / parent frame
+   instead of this frame's hash — so parse the raw params ourselves too. */
+function tgUserFromInitData(initData){
+  if(!initData || typeof initData!=="string") return null;
+  var s = initData;
+  for(var i=0;i<3;i++){
+    try{
+      var raw = new URLSearchParams(s).get("user");
+      if(raw){
+        var u = JSON.parse(raw);
+        if(u && (u.id || u.first_name || u.username)) return u;
+      }
+    }catch(e){}
+    if(s.indexOf("%")===-1) break;
+    try{ s = decodeURIComponent(s); }catch(e){ break; }
+  }
+  return null;
+}
+function tgUserFromLaunchString(str){
+  if(!str || typeof str!=="string") return null;
+  var m = str.match(/tgWebAppData=([^&]+)/);
+  if(m){
+    var v = m[1];
+    try{ v = decodeURIComponent(v); }catch(e){}
+    var u = tgUserFromInitData(v);
+    if(u) return u;
+  }
+  return tgUserFromInitData(str);
+}
+var tgRelayedUser = null;
+function tgUser(){
+  if(tgRelayedUser) return tgRelayedUser;
+  try{
+    var wa = window.Telegram && window.Telegram.WebApp;
+    if(wa){
+      if(wa.initDataUnsafe && wa.initDataUnsafe.user) return wa.initDataUnsafe.user;
+      var fromRaw = tgUserFromInitData(wa.initData);
+      if(fromRaw) return fromRaw;
+    }
+  }catch(e){}
+  var sources = [];
+  try{ if(window.__tgLaunch) sources.push(window.__tgLaunch); }catch(e){}
+  try{ sources.push(window.location.hash, window.location.search); }catch(e){}
+  try{ if(window.parent && window.parent!==window) sources.push(window.parent.location.hash, window.parent.location.search); }catch(e){}
+  try{ if(window.top && window.top!==window && window.top!==window.parent) sources.push(window.top.location.hash, window.top.location.search); }catch(e){}
+  try{
+    var stored = window.sessionStorage && window.sessionStorage.getItem("__telegram__initParams");
+    if(stored){
+      try{
+        var parsed = JSON.parse(stored);
+        if(parsed && parsed.tgWebAppData) sources.push("tgWebAppData="+encodeURIComponent(parsed.tgWebAppData));
+      }catch(e){}
+      sources.push(stored);
+    }
+  }catch(e){}
+  for(var i=0;i<sources.length;i++){
+    var u = tgUserFromLaunchString(sources[i]);
+    if(u) return u;
+  }
+  return null;
+}
+var tgReadyDone = false;
+function applyTelegramUser(){
+  try{
+    var wa = window.Telegram && window.Telegram.WebApp;
+    if(wa && !tgReadyDone){ tgReadyDone = true; try{ wa.ready(); wa.expand(); }catch(e){} }
+  }catch(e){}
+  var u = tgUser();
+  if(!u) return false;
+  var hint = $("guestHint"); if(hint) hint.hidden = true;
+  var full = ((u.first_name||"")+" "+(u.last_name||"")).trim();
+  var display = full || (u.username ? "@"+u.username : "");
+  if(display){
+    $("userName").textContent = display;
+    $("greetName").textContent = u.first_name || display;
+  }
+  if(u.username) $("userHandle").textContent = "@"+u.username;
+  var avatar = $("userAvatar");
+  if(display) avatar.textContent = display.replace(/^@/,"").charAt(0).toUpperCase();
+  if(u.photo_url && !avatar.querySelector("img")){
+    var img = document.createElement("img");
+    img.alt = "";
+    img.style.position = "absolute"; img.style.inset = "0";
+    img.onerror = function(){ img.remove(); };
+    img.src = u.photo_url;
+    avatar.style.position = "relative";
+    avatar.appendChild(img);
+  }
+  if(u.id){
+    state.myId = String(u.id);
+    ["supportMyId","earnMyId"].forEach(function(id){
+      var el = $(id); if(el) el.textContent = state.myId;
+    });
+  }
+  return true;
+}
+function myStoreId(){
+  var u = tgUser();
+  if(u && u.id){ state.myId = String(u.id); return state.myId; }
+  if(state.myId) return state.myId;
+  state.myId = "DZ" + Math.floor(100000 + Math.random()*900000);
+  return state.myId;
+}
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function minPrice(g){
+  return Math.min.apply(null, allItems(g).map(priceOfItem));
+}
+function selectedItem(g){
+  var items = allItems(g);
+  var it = items[state.itemIndex] || items[0];
+  return {isExtra:it.kind==="extra", group:it.group, label:it.label, detail:it.label,
+          basePrice:it.normal, flexyPrice:it.flexy, price:priceOfItem(it)};
+}
+function orderTotal(g){ return selectedItem(g).price * state.qty; }
+function mono(g){ return g[1].replace(/[^A-Za-z0-9 ]/g,"").split(" ").map(function(w){return w[0];}).join("").slice(0,3).toUpperCase(); }
+function orderCode(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s="";
+  for(var i=0;i<6;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+  return "DZ-"+s;
+}
+
+/* ================= navigation ================= */
+function showView(name){
+  ["home","prices","orders","wallet","support"].forEach(function(v){
+    $("view-"+v).hidden = (v!==name);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".bnav"),function(b){
+    if(b.dataset.view===name) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".bnav"),function(b){
+  b.addEventListener("click",function(){ showView(b.dataset.view); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(el){
+  el.addEventListener("click",function(e){ e.preventDefault(); showView(el.dataset.goto); });
+});
+
+/* ================= catalogue rendering ================= */
+function syncTabs(){
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
+    t.setAttribute("aria-pressed", String(t.dataset.tab===state.tab));
+  });
+}
+function syncCategories(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-category]"),function(chip){
+    chip.setAttribute("aria-pressed", String(chip.dataset.category===state.category));
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(tab){
+  tab.addEventListener("click",function(){
+    state.tab = tab.dataset.tab;
+    if(state.category==="apps" && state.tab!=="app") state.category="all";
+    if(state.category!=="all" && state.category!=="apps" && state.tab==="app") state.category="all";
+    syncTabs(); syncCategories();
+    renderGrid();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-category]"),function(chip){
+  chip.addEventListener("click",function(){
+    var next = chip.dataset.category;
+    state.category = state.category===next ? "all" : next;
+    state.tab = state.category==="apps" ? "app" : "all";
+    syncTabs(); syncCategories();
+    renderGrid();
+  });
+});
+$("sortSelect").addEventListener("change",function(e){
+  state.sort = e.target.value;
+  renderGrid();
+});
+$("search").addEventListener("input",function(e){ state.query=e.target.value; renderGrid(); });
+Array.prototype.forEach.call(document.querySelectorAll(".pm-btn[data-mode]"),function(btn){
+  btn.addEventListener("click",function(){ setPriceMode(btn.dataset.mode); });
+});
+
+/* ichhan-style category chips, mapped onto the real catalogue. */
+function categoryMatch(g, idx){
+  var items = allItems(g);
+  if(state.category==="popular") return idx<7 || g[9]==="الأكثر طلباً";
+  if(state.category==="featured") return g[9]==="الأكثر طلباً" || extrasOf(g).length>0;
+  if(state.category==="new") return idx>=50;
+  if(state.category==="apps") return g[3]==="app";
+  if(state.category==="digital") return g[3]==="app" || extrasOf(g).length>0;
+  if(state.category==="direct") return g[3]==="game" && g[0]!=="efootball" &&
+    items.some(function(it){ return it.kind==="pkg"; });
+  if(state.category==="gift") return items.some(function(it){
+    return /gift|بطاقة|card|pass|عضوية|prime|welkin|تذكرة|membership/i.test(it.label);
+  });
+  return true;
+}
+
+/* ichhan home cards: display name + "from" price exactly as in the ichhan store.
+   Every other card shows its catalogue starting price. */
+var CARD = {
+  freefire:{name:"فري فاير (ايدي)", from:210},
+  pubg:{name:"ببجي العالمية (ايدي)", from:245},
+  efootball:{name:"إيفوتبول موبايل (بالحساب)", from:180}
+};
+function renderGrid(){
+  var q = state.query.trim().toLowerCase();
+  var list = GAMES.filter(function(g,idx){
+    if(state.tab!=="all" && g[3]!==state.tab) return false;
+    if(!categoryMatch(g,idx)) return false;
+    if(!q) return true;
+    var itemText = allItems(g).map(function(it){return it.group+" "+it.label;}).join(" ");
+    return (g[0]+" "+g[1]+" "+g[2]+" "+g[5]+" "+itemText).toLowerCase().indexOf(q)>-1;
+  });
+  if(state.sort==="cheap") list = list.slice().sort(function(a,b){return minPrice(a)-minPrice(b);});
+  if(state.sort==="expensive") list = list.slice().sort(function(a,b){return minPrice(b)-minPrice(a);});
+  if(state.sort==="newest") list = list.slice().reverse();
+
+
+  if(!list.length){
+    $("grid").innerHTML = '<div class="empty"><b>ما لقينا حتى نتيجة</b>جرّب كلمة أخرى، ولا ابعث لنا اسم اللعبة في بوت تيليجرام ونشوفو إذا نقدرو نشحنوها لك.</div>';
+    return;
+  }
+  $("grid").innerHTML = list.map(function(g){
+    var grad = g[8].split(",");
+    var card = CARD[g[0]] || {};
+    var name = card.name || g[2];
+    var from = (state.priceMode!=="flexy" && card.from) ? card.from : minPrice(g);
+    return '<button type="button" class="game" data-game="'+g[0]+'" aria-label="اشحن '+esc(name)+' — من '+fmt(from)+' دج">'+
+      '<span class="game-art" style="background:linear-gradient(135deg,'+grad[0]+","+grad[1]+')">'+
+        (g[0]==="freefire" ? '<span class="tag">HOT</span>' : "")+
+        '<span class="mono">'+esc(mono(g))+"</span>"+
+        (g[10]?'<img src="assets/games/'+g[10]+'.jpg" alt="صورة '+esc(name)+'" loading="lazy" decoding="async" onerror="this.remove()">':"")+
+      "</span>"+
+      '<span class="game-body">'+
+        "<b>"+esc(name)+"</b>"+
+        '<span class="from"><span>من</span><span class="price">'+fmt(from)+" دج</span></span>"+
+      "</span></button>";
+  }).join("");
+  Array.prototype.forEach.call($("grid").querySelectorAll(".game"),function(card){
+    card.addEventListener("click",function(){ openOrder(card.dataset.game); });
+  });
+}
+
+function renderPricesPayDetail(){
+  var box = $("pricesPayDetail");
+  if(!box) return;
+  if(state.priceMode==="flexy"){
+    box.innerHTML =
+      '<div class="pay-detail flexy prices-pay"><h5>📱 رقم الفليكسي: <span class="ltr-num">'+FLEXY_NUMBER+'</span></h5>'+
+      '<p>راك تشوف أسعار الفليكسي. اختر أي عرض، وفي الطلب يظهر لك المبلغ بالضبط وكود الطلب DZ-.</p>'+
+      '<p><b>ابعث فليكسي [المبلغ] دج للرقم <span class="ltr-num">'+FLEXY_NUMBER+'</span>، ثم ابعث صورة الوصل</b> مع كود الطلب.</p></div>'+
+      '<div class="pay-detail satim"><h5>💳 بطاقة CIB / الذهبية (SATIM)</h5>'+
+      '<p>راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ [المبلغ] دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل.</p>'+
+      '<p>اختر أي عرض واختر SATIM في الطلب، ويظهر لك المبلغ بالضبط وكود الطلب DZ-.</p></div>';
+  } else {
+    box.innerHTML =
+      '<div class="pay-detail baridi prices-pay"><h5>BaridiMob وCCP — RIP: <span class="ltr-num">'+PAY_RIP+'</span></h5>'+
+      '<p>حوّل إلى RIP: <span class="ltr-num">'+PAY_RIP+'</span>، مع المبلغ بالضبط وكود الطلب DZ-، ثم ابعث صورة الوصل.</p></div>'+
+      '<div class="pay-detail dahabia"><h5>EDAHABIA — الدفع بالبطاقة عبر رابط آمن</h5>'+
+      '<p>الدفع بالبطاقة يكون غير عبر رابط دفع آمن يصلك في البوت، مع المبلغ بالضبط وكود الطلب DZ-، ثم ابعث صورة الوصل.</p></div>'+
+      '<div class="pay-detail satim"><h5>💳 بطاقة CIB / الذهبية (SATIM)</h5>'+
+      '<p>راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ [المبلغ] دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل.</p>'+
+      '<p>اختر أي عرض واختر SATIM في الطلب، ويظهر لك المبلغ بالضبط وكود الطلب DZ-.</p></div>';
+  }
+}
+function renderPrices(){
+  $("pricesList").innerHTML = GAMES.map(function(g,idx){
+    var items = allItems(g);
+    var minMain = Math.min.apply(null, items.map(priceOfItem));
+    var minAlt = Math.min.apply(null, items.map(function(it){
+      return state.priceMode==="flexy" ? it.normal : it.flexy;
+    }));
+    var groups = g[11].map(function(gr){
+      return '<p class="pe-group">'+esc(gr[0])+"</p>"+
+        gr[2].map(function(it){
+          var main = state.priceMode==="flexy" ? it[2] : it[1];
+          var alt = state.priceMode==="flexy" ? it[1] : it[2];
+          var mainLabel = state.priceMode==="flexy" ? "بالفليكسي" : "عادي";
+          var altLabel = state.priceMode==="flexy" ? "عادي" : "بالفليكسي";
+          var mainClass = state.priceMode==="flexy" ? "f" : "n";
+          var altClass = state.priceMode==="flexy" ? "n" : "f";
+          return '<div class="pe-row"><span class="pe-label">'+esc(it[0])+"</span>"+
+            '<span class="pe-prices"><span class="'+mainClass+'">'+mainLabel+" "+fmt(main)+' دج</span> · <span class="'+altClass+'">'+altLabel+" "+fmt(alt)+" دج</span></span></div>";
+        }).join("");
+    }).join("");
+    return '<details class="price-entry"><summary>'+
+      '<span class="pe-name"><b>'+(idx+1)+". "+esc(g[2])+"</b><small>"+esc(g[1])+"</small></span>"+
+      '<span class="pe-from">يبدا من <b class="'+(state.priceMode==="flexy" ? "pe-flexy" : "")+'">'+fmt(minMain)+" دج</b> "+
+        (state.priceMode==="flexy" ? "بالفليكسي" : "عادي")+" · "+fmt(minAlt)+" دج "+
+        (state.priceMode==="flexy" ? "عادي" : "بالفليكسي")+"</span>"+
+      '</summary><div class="pe-body">'+groups+
+      '<button type="button" class="btn violet pe-order" data-order="'+g[0]+'">اطلب من '+esc(g[2])+"</button>"+
+      "</div></details>";
+  }).join("");
+  Array.prototype.forEach.call($("pricesList").querySelectorAll("[data-order]"),function(btn){
+    btn.addEventListener("click",function(){ openOrder(btn.dataset.order); });
+  });
+}
+
+/* ================= payment cards / options ================= */
+function renderPayCards(){
+  var html = PAY_ORDER.map(function(k){
+    var p=PAY[k];
+    return '<div class="pay-card '+k+'"><h3>'+payIcon(k)+esc(p.label)+" "+esc(p.en)+"</h3><p>"+esc(p.card)+"</p></div>";
+  }).join("");
+  $("payGrid").innerHTML = html;
+  $("payGrid2").innerHTML = html;
+}
+function payOptionsHTML(selected, group){
+  return PAY_ORDER.map(function(k){
+    var p=PAY[k];
+    return '<button type="button" class="pay-opt" data-group="'+group+'" data-pay="'+k+'" aria-pressed="'+(selected===k)+'">'+
+      '<span class="dot" style="background:'+p.color+'">'+payIcon(k)+"</span>"+
+      "<span><b>"+esc(p.label)+" "+esc(p.en)+"</b><span>"+
+        esc(k==="balance" ? "رصيدك الحالي: "+fmt(state.balance)+" دج — اشحن رصيدك أولاً إذا ما يكفيش" : p.desc)+
+      "</span></span></button>";
+  }).join("");
+}
+function bindPayOptions(container, group, onPick){
+  Array.prototype.forEach.call(container.querySelectorAll('.pay-opt[data-group="'+group+'"]'),function(btn){
+    btn.addEventListener("click",function(){
+      onPick(btn.dataset.pay);
+      Array.prototype.forEach.call(container.querySelectorAll('.pay-opt[data-group="'+group+'"]'),function(b){
+        b.setAttribute("aria-pressed", String(b===btn));
+      });
+    });
+  });
+}
+
+/* ================= payment instructions =================
+   Each method shows ONLY its own details:
+   Flexy -> phone number; BaridiMob/CCP -> RIP; EDAHABIA -> secure link;
+   SATIM -> the store sends a per-order payment link (no link is stored here). */
+function paymentDetailHTML(payKey, amount, code){
+  var meta = '<div class="pay-meta"><span>المبلغ بالضبط: <b>'+fmt(amount)+' دج</b></span>'+
+    '<span>كود الطلب: <b class="ltr-num">'+esc(code)+'</b></span></div>';
+  if(payKey==="flexy"){
+    return '<div class="pay-detail flexy"><h5>📱 رقم الفليكسي: <span class="ltr-num">'+FLEXY_NUMBER+'</span></h5>'+
+      '<span class="pay-number">'+FLEXY_NUMBER+'</span>'+meta+
+      '<p style="margin-top:8px"><b>ابعث فليكسي '+fmt(amount)+' دج للرقم <span class="ltr-num">'+FLEXY_NUMBER+'</span>، ثم ابعث صورة الوصل</b> مع كود الطلب <b class="ltr-num">'+esc(code)+'</b> في تيليغرام <b dir="ltr">@ashhenli_bot</b>. حجزك محفوظ 15 دقيقة.</p></div>';
+  }
+  if(payKey==="baridi" || payKey==="ccp"){
+    var method = payKey==="baridi" ? "BaridiMob" : "CCP";
+    return '<div class="pay-detail '+payKey+'"><h5>'+method+' — RIP: <span class="ltr-num">'+PAY_RIP+'</span></h5>'+
+      '<span class="pay-number">'+PAY_RIP+'</span>'+meta+
+      '<p style="margin-top:8px">حوّل <b>'+fmt(amount)+' دج</b> إلى RIP <b class="ltr-num">'+PAY_RIP+'</b>، واكتب كود الطلب <b class="ltr-num">'+esc(code)+'</b> في الملاحظة إذا أمكن، ثم ابعث صورة الوصل في تيليغرام <b dir="ltr">@ashhenli_bot</b>.</p></div>';
+  }
+  if(payKey==="dahabia"){
+    return '<div class="pay-detail dahabia"><h5>EDAHABIA — الدفع بالبطاقة عبر رابط آمن</h5>'+meta+
+      '<p style="margin-top:8px">اطلب رابط الدفع الآمن في تيليغرام <b dir="ltr">@ashhenli_bot</b> مع كود الطلب <b class="ltr-num">'+esc(code)+'</b>، وخلّص <b>'+fmt(amount)+' دج</b> بالبطاقة الذهبية ولا CIB داخل الرابط الآمن برك، ثم ابعث صورة الوصل. ما تشاركش الرقم السري تاع بطاقتك مع أي واحد.</p></div>';
+  }
+  if(payKey==="satim"){
+    return '<div class="pay-detail satim"><h5>💳 بطاقة CIB / الذهبية (SATIM)</h5>'+meta+
+      '<p style="margin-top:8px"><b>راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ '+fmt(amount)+' دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل</b> مع كود الطلب <b class="ltr-num">'+esc(code)+'</b> في تيليغرام <b dir="ltr">@ashhenli_bot</b>.</p>'+
+      '<p>الرابط خاص بطلبك وينتهي بعد دقائق، فخلّص كي يوصلك. ما تشاركش الرقم السري تاع بطاقتك مع أي واحد.</p></div>';
+  }
+  return '<div class="pay-detail balance"><h5>رصيد المتجر</h5>'+meta+
+    '<p style="margin-top:8px">يتدفع الطلب من رصيدك بعد التأكد بلي يكفي. ابعث كود الطلب <b class="ltr-num">'+esc(code)+'</b> ومعرّفك (<b>'+myStoreId()+'</b>) في تيليغرام <b dir="ltr">@ashhenli_bot</b>.</p></div>';
+}
+function payStepsHTML(payKey, amount, code){
+  var steps;
+  if(payKey==="baridi") steps = [
+    "افتح تطبيق BaridiMob وحوّل <b>"+fmt(amount)+" دج</b> إلى RIP: <b class=\"ltr-num\">"+PAY_RIP+"</b>.",
+    "اكتب كود الطلب <b class=\"ltr-num\">"+code+"</b> في الملاحظة إذا أمكن.",
+    "ابعث صورة وصل الدفع مع كود الطلب في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b>، ونشحنو لك مباشرة."
+  ];
+  else if(payKey==="dahabia") steps = [
+    "اطلب رابط الدفع الآمن تاع EDAHABIA / CIB في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b> مع كود الطلب <b class=\"ltr-num\">"+code+"</b>.",
+    "خلّص <b>"+fmt(amount)+" دج</b> بالبطاقة الذهبية ولا CIB داخل الرابط الآمن برك، والدفع فوري.",
+    "ما تشاركش الرقم السري تاع بطاقتك مع أي واحد، حتى باسم الموقع.",
+    "ابعث صورة وصل الدفع مع كود الطلب في تيليغرام، ونشحنو لك مباشرة."
+  ];
+  else if(payKey==="ccp") steps = [
+    "حوّل <b>"+fmt(amount)+" دج</b> إلى RIP: <b class=\"ltr-num\">"+PAY_RIP+"</b>.",
+    "صوّر إيصال الدفع صورة واضحة، واكتب كود الطلب <b class=\"ltr-num\">"+code+"</b> في سبب التحويل إذا أمكن.",
+    "ابعث صورة الإيصال مع كود الطلب في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b>. المراجعة يدوية، ونشحنو لك بعد ما نتأكدو من التحويل."
+  ];
+  else if(payKey==="satim") steps = [
+    "ابعث كود الطلب <b class=\"ltr-num\">"+code+"</b> في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b> باش يجهز صاحب المحل رابط الدفع تاع طلبك.",
+    "<b>راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ "+fmt(amount)+" دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل</b> مع كود الطلب <b class=\"ltr-num\">"+code+"</b>.",
+    "الرابط خاص بطلبك وينتهي بعد دقائق، فخلّص كي يوصلك. ما تشاركش الرقم السري تاع بطاقتك مع أي واحد، حتى باسم الموقع."
+  ];
+  else if(payKey==="balance") steps = [
+    "طلبك يتدفع من رصيد المتجر تاعك بعد ما نتأكدو بلي الرصيد يكفي.",
+    "ابعث كود الطلب <b class=\"ltr-num\">"+code+"</b> ومعرّفك (<b>"+myStoreId()+"</b>) في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b>.",
+    "إذا رصيدك ما يكفيش، اشحن رصيدك أولاً من صفحة «رصيدي»."
+  ];
+  else steps = [
+    "<b>ابعث فليكسي "+fmt(amount)+" دج للرقم <span class=\"ltr-num\">"+FLEXY_NUMBER+"</span>، ثم ابعث صورة الوصل</b> مع كود الطلب <b class=\"ltr-num\">"+code+"</b> في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b>.",
+    "تأكد من الرقم والمبلغ مليح قبل ما تأكد التحويل. السعر بالفليكسي أغلى شوية من السعر العادي، وحجزك محفوظ 15 دقيقة.",
+    "نشحنو لك مباشرة بعد ما يوصلنا الوصل وكود الطلب."
+  ];
+  return paymentDetailHTML(payKey, amount, code)+
+    "<ol>"+steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>";
+}
+
+/* ================= orders ================= */
+function statusTrackHTML(status){
+  var stages = [
+    {id:"payment", label:"الدفع"},
+    {id:"processing", label:"قيد التنفيذ"},
+    {id:"completed", label:"مكتمل"}
+  ];
+  var current = 0;
+  stages.forEach(function(st,i){ if(st.id===status) current=i; });
+  return '<div class="status-track" aria-label="حالة الطلب: '+stages[current].label+'">'+
+    stages.map(function(st,i){
+      var cls = i<current ? "done" : (i===current ? "active" : "");
+      var mark = i<current ? "✓" : (i===current ? "●" : "○");
+      return (i ? '<span class="st-arrow" aria-hidden="true">←</span>' : "")+
+        '<span class="st '+cls+'"><span aria-hidden="true">'+mark+"</span>"+st.label+"</span>";
+    }).join("")+"</div>";
+}
+function addOrder(order){
+  if(!order.status) order.status = "payment";
+  state.orders.unshift(order);
+  renderOrders();
+  renderHistory();
+}
+function renderHistory(){
+  var box = $("historyList");
+  if(!box) return;
+  if(!state.orders.length){
+    box.innerHTML = '<p style="color:var(--muted);margin:0">السجل فارغ دروك. أول إيداع ولا تحويل ولا طلب شحن يظهر هنا.</p>';
+    return;
+  }
+  box.innerHTML = state.orders.map(function(o){
+    return '<div class="hist-item"><div><b style="font-family:Cairo,sans-serif">'+esc(o.title)+"</b>"+
+      '<div class="meta">'+esc(o.detail)+" · "+esc(PAY[o.pay].label)+'</div>'+
+      '<div class="meta">الكود: <span class="code" style="direction:ltr;unicode-bidi:embed;color:var(--cyan);font-weight:800">'+o.code+"</span></div>"+
+      statusTrackHTML(o.status)+"</div>"+
+      '<b style="font-family:Cairo,sans-serif;color:var(--green);unicode-bidi:isolate">'+fmt(o.amount)+" دج</b></div>";
+  }).join("");
+}
+function renderOrders(){
+  var badge = $("ordersBadge");
+  badge.hidden = state.orders.length===0;
+  badge.textContent = state.orders.length;
+  if(!state.orders.length){
+    $("ordersList").innerHTML =
+      '<div class="empty"><b>ما عندك حتى طلب دروك</b>كي تطلب شحن لعبة ولا رصيد، يظهر الطلب هنا مع الكود تاعو.<br><br>'+
+      '<button type="button" class="btn violet" id="emptyGo">شوف الألعاب واشحن</button></div>';
+    $("emptyGo").addEventListener("click",function(){ showView("home"); });
+    return;
+  }
+  $("ordersList").innerHTML = state.orders.map(function(o){
+    var grad = o.grad.split(",");
+    return '<div class="order-item">'+
+      (o.img
+        ? '<img src="'+o.img+'" alt="صورة '+esc(o.title)+'" onerror="this.outerHTML=\'<span class=&quot;thumb&quot; style=&quot;background:linear-gradient(135deg,'+grad[0]+","+grad[1]+')&quot;>'+esc(o.mono)+'</span>\'">'
+        : '<span class="thumb" style="background:linear-gradient(135deg,'+grad[0]+","+grad[1]+')">'+esc(o.mono)+"</span>")+
+      '<div class="grow"><b>'+esc(o.title)+"</b>"+
+        '<div class="meta">'+esc(o.detail)+" · "+esc(PAY[o.pay].label)+" · <b>"+fmt(o.amount)+' دج</b></div>'+
+        '<div class="meta">كود الطلب: <span class="code">'+o.code+"</span></div>"+
+        statusTrackHTML(o.status)+"</div>"+
+      '<span class="status">في انتظار<br>الدفع</span>'+
+    "</div>";
+  }).join("");
+}
+
+/* ================= wallet ================= */
+function walletPayAmount(){
+  var amount = Math.round(state.walletAmt||0);
+  return state.walletPay==="flexy" ? Math.ceil(amount/0.87/10)*10 : amount;
+}
+function refreshWalletPayDetail(){
+  if(!state.walletCode) state.walletCode = orderCode();
+  var box = $("walletPayDetail");
+  if(!box) return;
+  if(state.walletPay==="balance"){
+    box.innerHTML = '<div class="pay-detail balance"><h5>رصيد المتجر</h5><p>ما تقدرش تشحن رصيدك برصيد المتجر نفسه. اختر BaridiMob ولا EDAHABIA ولا بطاقة CIB / الذهبية (SATIM) ولا CCP ولا Flexy.</p></div>';
+    return;
+  }
+  box.innerHTML = paymentDetailHTML(state.walletPay, walletPayAmount(), state.walletCode)+
+    (state.walletPay==="flexy"
+      ? '<p class="hint">تعبئة الرصيد عبر Flexy يتخصم منها 13%: باش يوصلك رصيد '+fmt(Math.round(state.walletAmt||0))+' دج، المبلغ بالضبط اللي تبعثو هو '+fmt(walletPayAmount())+' دج.</p>'
+      : "");
+}
+function renderWallet(){
+  if(!state.walletCode) state.walletCode = orderCode();
+  var amts=[200,500,1000,2000,5000];
+  $("amtRow").innerHTML = amts.map(function(a){
+    return '<button type="button" class="amt" data-amt="'+a+'" aria-pressed="'+(state.walletAmt===a)+'">'+fmt(a)+" دج</button>";
+  }).join("");
+  Array.prototype.forEach.call($("amtRow").children,function(btn){
+    btn.addEventListener("click",function(){
+      state.walletAmt=Number(btn.dataset.amt);
+      $("customAmt").value="";
+      renderWalletAmts();
+      refreshWalletPayDetail();
+    });
+  });
+  $("walletPayOpts").innerHTML = payOptionsHTML(state.walletPay,"wallet");
+  bindPayOptions($("walletPayOpts"),"wallet",function(k){
+    state.walletPay=k;
+    refreshWalletPayDetail();
+  });
+  refreshWalletPayDetail();
+}
+function renderWalletAmts(){
+  Array.prototype.forEach.call($("amtRow").children,function(btn){
+    btn.setAttribute("aria-pressed", String(Number(btn.dataset.amt)===state.walletAmt));
+  });
+}
+$("customAmt").addEventListener("input",function(e){
+  var v=Number(e.target.value);
+  if(v>0){ state.walletAmt=v; renderWalletAmts(); refreshWalletPayDetail(); }
+});
+$("walletBtn").addEventListener("click",function(){
+  var amount = Math.round(state.walletAmt||0);
+  if(!amount || amount<30){
+    $("walletErr").textContent="اختر مبلغ 30 دج ولا أكثر باش تشحن رصيدك.";
+    return;
+  }
+  if(state.walletPay==="baridi" && amount<500){
+    $("walletErr").textContent="الحد الأدنى للإيداع بـBaridiMob هو 500 دج. زيد المبلغ ولا اختر طريقة دفع أخرى.";
+    return;
+  }
+  if(state.walletPay==="balance"){
+    $("walletErr").textContent="ما تقدرش تشحن رصيدك برصيد المتجر نفسه. اختر BaridiMob ولا الذهبية ولا بطاقة CIB / الذهبية (SATIM) ولا CCP ولا Flexy.";
+    return;
+  }
+  $("walletErr").textContent="";
+  if(!state.walletCode) state.walletCode = orderCode();
+  var code=state.walletCode;
+  var who=$("walletName").value.trim();
+  var payAmount = walletPayAmount();
+  addOrder({
+    code:code, title:"إيداع — شحن رصيد المحفظة",
+    detail:"رصيد "+fmt(amount)+" دج"+(state.walletPay==="flexy" ? " · تدفع "+fmt(payAmount)+" دج بالفليكسي (يتخصم 13% من التعبئة)" : "")+(who?" · "+who:""),
+    amount:payAmount, pay:state.walletPay, img:null, mono:"DZ", grad:"#6d5cff,#0b5a7a"
+  });
+  $("walletNotice").innerHTML =
+    '<div class="notice"><b>تم إنشاء طلب الإيداع — الكود: <span class="ltr-num">'+code+"</span></b>"+
+    (state.walletPay==="flexy"
+      ? "<p style=\"margin:8px 0 0\">تعبئة الرصيد عبر Flexy يتخصم منها 13%: باش يوصلك رصيد <b>"+fmt(amount)+" دج</b> تدفع <b>"+fmt(payAmount)+" دج</b> بالفليكسي.</p>"
+      : "")+
+    payStepsHTML(state.walletPay, payAmount, code)+
+    "<p style=\"margin:10px 0 0\">بعد تأكيد الدفع يتفعّل الرصيد في حسابك. تقدر تتبع الطلب في «طلباتي» والسجل.</p></div>";
+  state.walletCode = orderCode();
+  refreshWalletPayDetail();
+  $("walletNotice").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---- transfer / earn / my id / tiles ---- */
+function copyText(text, noteEl, okMsg){
+  function done(){ if(noteEl) noteEl.textContent = okMsg; }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ if(noteEl) noteEl.textContent="انسخها يدوياً: "+text; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  } else fallback();
+}
+$("transferBtn").addEventListener("click",function(){
+  var to = $("transferTo").value.trim();
+  var amount = Math.round(Number($("transferAmt").value)||0);
+  if(to.length<3){ $("transferErr").textContent="دخل ID المستلم ولا اسم المستخدم تاعو أولاً."; return; }
+  if(!amount || amount<100){ $("transferErr").textContent="أقل مبلغ للتحويل هو 100 دج."; return; }
+  $("transferErr").textContent="";
+  var code=orderCode();
+  addOrder({
+    code:code, title:"تحويل رصيد", detail:"إلى "+to+" · من معرّفي "+myStoreId(),
+    amount:amount, pay:"balance", img:null, mono:"TR", grad:"#6d5cff,#4a3fd6"
+  });
+  $("transferNotice").innerHTML =
+    '<div class="notice"><b>تم إنشاء طلب التحويل — الكود: <span class="ltr-num">'+code+"</span></b>"+
+    "<ol><li>ابعث كود التحويل ومعرّفك (<b>"+myStoreId()+"</b>) في تيليغرام <b dir=\"ltr\">@ashhenli_bot</b>.</li>"+
+    "<li>نتأكدو بلي رصيدك يكفي، ومن بعد نحوّلو <b>"+fmt(amount)+" دج</b> للمستلم <b>"+esc(to)+"</b>.</li>"+
+    "<li>إذا رصيدك ما يكفيش، اشحن رصيدك أولاً من قسم الإيداع الفوق.</li></ol></div>";
+  $("transferNotice").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("copyMyIdBtn").addEventListener("click",function(){
+  copyText(myStoreId(), $("myIdNote"), "تم نسخ معرّفك: "+myStoreId());
+});
+$("copyInviteBtn").addEventListener("click",function(){
+  copyText("اشحن ألعابك من الجزائر بالدينار مع اشحنلي — فري فاير، ببجي، eFootball وغيرها، وتقدر تخلّص حتى بالفليكسي. كي تطلب، اذكر معرّفي: "+myStoreId()+" في بوت تيليجرام @ashhenli_bot",
+    $("inviteNote"), "تم نسخ دعوتك مع معرّفك. ابعثها لصحابك.");
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-tile]"),function(tile){
+  tile.addEventListener("click",function(){
+    var k = tile.dataset.tile;
+    if(k==="deposit" || k==="transfer" || k==="earn" || k==="history"){
+      showView("wallet");
+      var target = $(k+"Panel");
+      if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth",block:"start"}); }, 60);
+    }
+    else if(k==="prices"){ showView("prices"); }
+    else if(k==="tutorials"){ showView("support"); }
+    else if(k==="phone" || k==="internet" || k==="bills" || k==="aliexpress"){ openService(k); }
+  });
+});
+
+/* ================= order sheet ================= */
+var overlay=$("overlay"), sheet=$("sheet"), lastFocus=null;
+
+function openOrder(gameId){
+  state.game = GAMES.filter(function(g){return g[0]===gameId;})[0];
+  var items = allItems(state.game);
+  var firstPkg = items.findIndex(function(it){ return it.kind==="pkg"; });
+  state.itemIndex = firstPkg>-1 ? firstPkg : 0;
+  state.qty = 1;
+  state.currentOrderCode = orderCode();
+  state.pay = state.priceMode==="flexy" ? "flexy" : "baridi";
+  lastFocus=document.activeElement;
+  renderOrder();
+  overlay.classList.add("open");
+  document.body.style.overflow="hidden";
+  sheet.scrollTop=0;
+  var c=sheet.querySelector(".close"); if(c) c.focus();
+}
+function closeOrder(){
+  overlay.classList.remove("open");
+  document.body.style.overflow="";
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+overlay.addEventListener("click",function(e){ if(e.target===overlay) closeOrder(); });
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape") return;
+  if(overlay.classList.contains("open")) closeOrder();
+});
+
+/* eFootball Mobile (by account): 9-step guide, tutorial video and
+   "how charging works", shown on the game page and again on review.
+   The customer pays first and waits their turn; the STORE sends the
+   KONAMI login-page link. The customer never sends personal info. */
+var EFOOTBALL_VIDEO = "https://ich7an.com/static/uploads/tutorials/e497d346d99640989f972fb6a41506f6.mp4";
+function efootballVideoButtonHTML(){
+  return '<a class="ef-video-btn" href="'+EFOOTBALL_VIDEO+'" target="_blank" rel="noopener">'+
+    '<span aria-hidden="true">🎬</span> شاهد الشرح <span class="ef-dur">(1:28)</span>'+
+    '<span class="ef-ext" aria-hidden="true">↗</span></a>';
+}
+function efootballStepsHTML(){
+  var steps = [
+    "اختر إيفوتبول موبايل (بالحساب)، ثم اختر العرض، ثم اضغط «متابعة».",
+    "أكّد الطلب وادفع. تظهر لك رسالة: «تم إنشاء طلبك — طلبك قيد التنفيذ الآن». الحالة: الدفع ✓ / قيد التنفيذ / اكتمل.",
+    "انتظر دورك؛ رابط صفحة الدخول يصلك في رسائل البوت ويظهر في صفحة طلبك.",
+    "افتح الرابط في رسالة «✅ صفحتك جاهزة» وسجّل دخول KONAMI بنفسك (ورمز التحقق من بريدك إن طُلب)، ثم أغلق النافذة.",
+    "في صفحة تسجيل دخول KONAMI: اكتب الإيميل ثم كلمة السر، اضغط Log In، وانتظر «جار التنفيذ...».",
+    "اكتب رمز التحقق المكوّن من 6 أرقام من بريدك، ثم اضغط Next.",
+    "تظهر رسالة: «تم نقل حسابك بنجاح — جار شحن الكوينز الآن — لا تغلق هذه النافذة».",
+    "تظهر رسالة: «تم شحن طلبك بنجاح»، وتلقى الطلب «مكتمل» في «طلباتي».",
+    "بعد الشحن: انقل البيانات وسجّل الدخول من جديد في اللعبة."
+  ];
+  return '<details class="ef-steps"><summary>📖 شرح خطوة بخطوة</summary><div class="guide-body">'+
+    "<ol>"+steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>"+
+    efootballVideoButtonHTML()+
+    '<p class="guide-end">لأي سؤال: راسلنا من الدعم.</p>'+
+  "</div></details>";
+}
+function efootballGuideHTML(){
+  return '<div class="ef-guide">'+
+    efootballVideoButtonHTML()+
+    efootballStepsHTML()+
+    '<div class="ef-how">'+
+      '<h5>💡 كيف يتم الشحن؟</h5>'+
+      '<p class="ef-lock">🔒 لا نطلب منك إيميل ولا كلمة سر.</p>'+
+      '<p>📱 الشحن يتم من جهاز أندرويد: إن كان جهازك آيفون، افتح اللعبة بنفس حساب KONAMI على جهاز أندرويد لتجد الكوينز وتصرفها. أما حزم اللاعبين فاللاعب يصلك على أندرويد وآيفون معًا.</p>'+
+      '<ol>'+
+        '<li>بعد الدفع ينتظر طلبك دوره، ثم يظهر لك رابط صفحة الدخول في صفحة طلبك، ويصلك أيضًا في رسائل البوت. المحل هو اللي يبعث لك الرابط.</li>'+
+        '<li>افتح الرابط خلال 5 دقائق، وسجّل الدخول بنفسك بحساب KONAMI (ورمز التحقق من بريدك إن طُلب منك).</li>'+
+        '<li>الشحن يبدأ تلقائيًا ويأخذ دقائق قليلة.</li>'+
+      '</ol>'+
+      '<p class="ef-warn">⚠️ بعد الشحن: انقل البيانات وسجّل الدخول من جديد في اللعبة.</p>'+
+      '<p class="ef-lock" style="margin:9px 0 0">ما ترسلش معلوماتك الشخصية أبداً: لا رابط KONAMI، لا إيميل، لا كلمة سر.</p>'+
+    '</div>'+
+  '</div>';
+}
+
+/* "Where do I find my player ID?" for every catalogue entry. */
+function playerIdSteps(g){
+  var specific = {
+    efootball:[
+      "إيفوتبول موبايل (بالحساب) ما يحتاج حتى معرف لاعب ولا أي معلومة شخصية.",
+      "اختر العرض وادفع أولاً، ثم انتظر دورك.",
+      "المحل يبعث لك رابط صفحة دخول KONAMI في رسائل البوت / صفحة الطلب.",
+      "افتح الرابط خلال 5 دقائق وسجّل الدخول بنفسك، والشحن يبدأ تلقائياً."
+    ],
+    pubg:[
+      "افتح ببجي موبايل.",
+      "اضغط صورتك أعلى اليسار.",
+      "الـ UID يظهر فوق اسمك في البطاقة، ويبدأ عادة بـ 5.",
+      "اضغط زر النسخ بجنب الـ UID، والصقو هنا بلا ما تبدل حتى رقم."
+    ],
+    freefire:[
+      "افتح فري فاير واضغط صورتك ولا اسمك أعلى اليسار.",
+      "في البروفايل، الـ UID يظهر تحت اسمك.",
+      "اضغط زر النسخ بجنب الـ UID، والصقو هنا كما هو."
+    ],
+    mlbb:[
+      "افتح موبايل ليجندز واضغط صورتك أعلى اليسار.",
+      "في البروفايل تلقى الـ ID وبجنبو رقم السيرفر بين قوسين، مثال: 12345678 (1234).",
+      "انسخ الـ ID والسيرفر مع بعض، ودخلهم هنا كاملين."
+    ],
+    yallaludo:[
+      "افتح يلا لودو واضغط صورتك ولا اسمك في الشاشة الرئيسية.",
+      "في البروفايل، الـ ID يظهر تحت اسمك.",
+      "انسخ الـ ID والصقو هنا كما هو."
+    ],
+    bloodstrike:[
+      "افتح بلود سترايك واضغط صورتك أعلى اليسار.",
+      "في بطاقة البروفايل، الـ UID يظهر تحت اسمك.",
+      "اضغط زر النسخ إذا ظهر، ولا انسخ الـ UID يدوياً والصقو هنا."
+    ],
+    bloodstrikemena:[
+      "افتح بلود سترايك MENA واضغط صورتك أعلى اليسار.",
+      "في بطاقة البروفايل، الـ UID يظهر تحت اسمك.",
+      "اضغط زر النسخ إذا ظهر، ولا انسخ الـ UID يدوياً والصقو هنا."
+    ],
+    genshin:[
+      "افتح غينشين إمباكت؛ الـ UID يظهر في أسفل الشاشة الرئيسية.",
+      "تأكد من السيرفر تاعك من قائمة بايمون ثم الإعدادات / الحساب: Europe ولا Asia ولا America ولا TW, HK, MO.",
+      "دخل الـ UID والسيرفر مع بعض هنا."
+    ],
+    honorofkings:[
+      "افتح Honor of Kings واضغط صورتك أعلى اليسار.",
+      "في البروفايل، الـ UID / Player ID يظهر تحت اسمك.",
+      "انسخو والصقو هنا كما هو."
+    ],
+    deltaforce:[
+      "افتح Delta Force واضغط صورتك ولا أيقونة البروفايل أعلى اليسار.",
+      "في البروفايل ولا الإعدادات ثم الحساب، تلقى Player ID / UID تحت اسمك.",
+      "انسخو والصقو هنا كما هو."
+    ],
+    whiteout:[
+      "افتح Whiteout Survival واضغط صورتك أعلى اليسار.",
+      "ادخل للإعدادات ثم البروفايل؛ الـ Player ID يظهر بجنب اسمك.",
+      "انسخ الـ Player ID، وإذا ظهر السيرفر / الولاية بجنبو دخلهم مع بعض."
+    ],
+    tiktok:[
+      "افتح تيك توك وادخل لصفحتك من «الملف الشخصي».",
+      "اسم المستخدم يظهر تحت صورتك ويبدأ بـ @.",
+      "دخل اسم المستخدم هنا بلا @، وتأكد بلي هو حسابك الصحيح."
+    ],
+    telegram:[
+      "افتح تيليجرام وادخل للإعدادات ثم تعديل الملف الشخصي.",
+      "اسم المستخدم يظهر بصيغة @username.",
+      "دخل اسم المستخدم هنا بلا @. إذا ما عندكش اسم مستخدم، أنشئ واحد أولاً من نفس الصفحة."
+    ]
+  };
+  if(specific[g[0]]) return specific[g[0]];
+  if(g[3]==="app"){
+    return [
+      "افتح "+g[2]+" وادخل لصفحتك ولا الإعدادات ثم الحساب.",
+      "اسم المستخدم يظهر في البروفايل، وغالباً يبدأ بـ @.",
+      "دخل "+g[7]+" هنا كما يظهر، وتأكد بلي الحساب تاعك."
+    ];
+  }
+  return [
+    "افتح "+g[2]+" واضغط صورتك ولا اسمك في الشاشة الرئيسية، غالباً أعلى اليسار.",
+    "في البروفايل ولا الإعدادات ثم الحساب، ابحث على "+g[7]+".",
+    "انسخو كما يظهر بالضبط. إذا ظهر السيرفر ولا المنطقة بجنبو، دخلهم مع بعض.",
+    "الصقو هنا وتأكد منو مليح قبل تأكيد الطلب، خاطر الشحن يروح لهذا الحساب."
+  ];
+}
+function playerIdHelpHTML(g){
+  var steps = playerIdSteps(g);
+  return '<details class="id-help"><summary>❓ أين أجد معرف اللاعب؟</summary><div class="guide-body">'+
+    "<ol>"+steps.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol>"+
+    (g[0]==="efootball"
+      ? efootballVideoButtonHTML()
+      : '<span class="video-soon">🎬 فيديو توضيحي قريباً</span>')+
+  "</div></details>";
+}
+
+function renderOrder(){
+  var g=state.game, grad=g[8].split(",");
+  var isEF = g[0]==="efootball";
+  var displayName = isEF ? "إيفوتبول موبايل (بالحساب)" : g[2];
+  var flat = -1;
+  var groupsHTML = g[11].map(function(gr){
+    var itemsHTML = gr[2].map(function(it){
+      flat++;
+      var i = flat;
+      var main = state.priceMode==="flexy" ? it[2] : it[1];
+      var alt = state.priceMode==="flexy" ? "العادي "+fmt(it[1])+" دج" : "بالفليكسي "+fmt(it[2])+" دج";
+      if(gr[1]==="extra"){
+        return '<button type="button" class="extra" data-item="'+i+'" aria-pressed="'+(i===state.itemIndex)+'">'+
+          '<span class="x-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7L12 3Z"/></svg></span>'+
+          '<span class="x-body"><b>'+esc(it[0])+"</b></span>"+
+          '<span><span class="x-price" data-normal="'+it[1]+'" data-flexy="'+it[2]+'">'+fmt(main)+" دج</span>"+
+          '<span class="x-flexy" data-alt="1" data-normal="'+it[1]+'" data-flexy="'+it[2]+'">'+alt+"</span></span>"+
+        "</button>";
+      }
+      return '<button type="button" class="pkg" data-item="'+i+'" aria-pressed="'+(i===state.itemIndex)+'">'+
+        '<span class="pkg-amt">'+esc(it[0])+"</span>"+
+        '<span class="pkg-price" data-normal="'+it[1]+'" data-flexy="'+it[2]+'">'+fmt(main)+" دج</span>"+
+        '<span class="pkg-flexy" data-alt="1" data-normal="'+it[1]+'" data-flexy="'+it[2]+'">'+alt+"</span>"+
+      "</button>";
+    }).join("");
+    var label = gr[1]==="extra"
+      ? '<p class="sub-label gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>'+esc(gr[0])+"</p>"
+      : '<p class="sub-label">'+esc(gr[0])+"</p>";
+    return label + '<div class="'+(gr[1]==="extra" ? "extras" : "pkgs")+'">'+itemsHTML+"</div>";
+  }).join("");
+
+  sheet.innerHTML =
+    '<div class="sheet-hero" style="background:linear-gradient(135deg,'+grad[0]+","+grad[1]+')">'+
+      (g[10]
+        ? '<img src="assets/games/'+g[10]+'.jpg" alt="صورة '+esc(g[2])+'" onerror="this.remove()">'
+        : '<span class="mono" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem">'+esc(mono(g))+"</span>")+
+    "</div>"+
+    '<div class="sheet-head">'+
+      '<span class="mini" style="background:linear-gradient(135deg,'+grad[0]+","+grad[1]+')">'+
+        (g[10] ? '<img src="assets/games/'+g[10]+'.jpg" alt="" onerror="this.remove()">' : esc(mono(g)))+
+      "</span>"+
+      '<div><h3 id="sheetTitle">شحن '+esc(displayName)+"</h3><p>"+esc(g[1])+" · "+esc(g[5])+"</p></div>"+
+      '<button type="button" class="close" aria-label="إغلاق">✕</button>'+
+    "</div>"+
+    (isEF ? efootballGuideHTML() : "")+
+
+    '<h4><span class="n">1</span> اختر الباقة ولا العرض الخاص</h4>'+
+    '<div class="price-mode sheet-pm">'+
+      '<span class="pm-label">وضع السعر:</span>'+
+      '<span class="pm-switch" role="group" aria-label="وضع السعر داخل الطلب">'+
+        '<button type="button" class="pm-btn" data-sheet-mode="normal" aria-pressed="'+(state.priceMode==="normal")+'">السعر العادي</button>'+
+        '<button type="button" class="pm-btn flexy" data-sheet-mode="flexy" aria-pressed="'+(state.priceMode==="flexy")+'">📞 بالفليكسي</button>'+
+      "</span>"+
+      '<span class="pm-note" id="sheetPmNote"></span>'+
+    "</div>"+
+    groupsHTML+
+
+    '<div class="qty-row"><b style="font-family:Cairo,sans-serif">الكمية:</b>'+
+      '<span class="qty"><button type="button" id="qtyMinus" aria-label="نقص الكمية">−</button>'+
+      '<b id="qtyNum">'+state.qty+'</b>'+
+      '<button type="button" id="qtyPlus" aria-label="زيد الكمية">+</button></span>'+
+      '<span style="color:var(--muted);font-size:.9rem">تقدر تطلب نفس العرض أكثر من مرة في طلب واحد.</span></div>'+
+
+    (isEF ? "" : '<details class="how-box"><summary>كيف يتم الشحن؟</summary><p>'+esc(howCharging(g))+"</p></details>")+
+    playerIdHelpHTML(g)+
+
+    '<h4><span class="n">2</span> '+(isEF ? "معلومات الحساب — ما نحتاجو حتى معلومة" : "معلومات الحساب")+'</h4>'+
+    (isEF
+      ? '<div class="ef-noinfo"><b>🔒 ما ترسلش معلوماتك الشخصية أبداً</b> — لا رابط KONAMI، لا إيميل، لا كلمة سر، لا اسم، لا رقم هاتف. تخلّص أولاً، تنتظر دورك، والمحل هو اللي يبعث لك رابط صفحة دخول KONAMI في البوت / صفحة الطلب، وانت تفتحو خلال 5 دقائق وتسجّل الدخول بنفسك.</div>'
+      : '<div class="field"><label for="playerId">'+esc(g[7])+"</label>"+
+        '<input id="playerId" type="text" autocomplete="off" placeholder="دخل المعلومات هنا" dir="ltr" style="text-align:left">'+
+        '<div class="hint">'+esc(HINTS[g[0]]||"تأكد مليح من المعلومات، الشحن يروح لهذا الحساب.")+"</div>"+
+      "</div>"+
+      '<div class="two" style="margin-top:12px">'+
+        '<div class="field"><label for="playerName">اسمك (اختياري)</label>'+
+          '<input id="playerName" type="text" autocomplete="name" placeholder="الاسم ولا اللقب"></div>'+
+        '<div class="field"><label for="playerPhone">رقم الهاتف (اختياري)</label>'+
+          '<input id="playerPhone" type="tel" autocomplete="tel" placeholder="05 / 06 / 07…" dir="ltr" style="text-align:left"></div>'+
+      "</div>")+
+    '<div class="err" id="err" role="alert"></div>'+
+
+    '<h4><span class="n">3</span> طريقة الدفع</h4>'+
+    '<div class="pay-opts" id="orderPayOpts">'+payOptionsHTML(state.pay,"order")+"</div>"+
+    '<div id="orderPayDetail"></div>'+
+
+    '<div class="total-bar">'+
+      '<div class="sum"><small id="totalLbl">المجموع</small><b id="total">'+fmt(orderTotal(g))+" دج</b></div>"+
+      '<button type="button" class="btn" id="confirm">مراجعة الطلب</button>'+
+    "</div>";
+
+  sheet.querySelector(".close").addEventListener("click",closeOrder);
+  function refreshSelection(){
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-item]"),function(b){
+      b.setAttribute("aria-pressed", String(Number(b.dataset.item)===state.itemIndex));
+    });
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-sheet-mode]"),function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.sheetMode===state.priceMode));
+    });
+    Array.prototype.forEach.call(sheet.querySelectorAll('.pay-opt[data-group="order"]'),function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.pay===state.pay));
+    });
+    var item = selectedItem(g);
+    $("total").textContent = fmt(orderTotal(g))+" دج";
+    $("totalLbl").textContent = item.label + (state.qty>1 ? " × "+state.qty : "") +
+      (state.priceMode==="flexy" ? " — بسعر الفليكسي" : " — بالسعر العادي");
+    $("sheetPmNote").textContent = state.priceMode==="flexy"
+      ? "📱 رقم الفليكسي: "+FLEXY_NUMBER+" — سعر الفليكسي أغلى شوية من العادي."
+      : "السعر العادي — بالفليكسي يكون أغلى شوية.";
+    if(!state.currentOrderCode) state.currentOrderCode = orderCode();
+    $("orderPayDetail").innerHTML = paymentDetailHTML(state.pay, orderTotal(g), state.currentOrderCode);
+    var qn = $("qtyNum"); if(qn) qn.textContent = state.qty;
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-normal]"),function(el){
+      var normal = Number(el.dataset.normal), flexy = Number(el.dataset.flexy);
+      if(el.dataset.alt){
+        el.textContent = state.priceMode==="flexy" ? "العادي "+fmt(normal)+" دج" : "بالفليكسي "+fmt(flexy)+" دج";
+      } else {
+        el.textContent = fmt(state.priceMode==="flexy" ? flexy : normal)+" دج";
+      }
+    });
+  }
+  Array.prototype.forEach.call(sheet.querySelectorAll("[data-sheet-mode]"),function(btn){
+    btn.addEventListener("click",function(){
+      var mode = btn.dataset.sheetMode;
+      if(mode==="flexy") state.pay = "flexy";
+      else if(state.pay==="flexy") state.pay = "baridi";
+      setPriceMode(mode);
+      refreshSelection();
+    });
+  });
+  $("qtyMinus").addEventListener("click",function(){ if(state.qty>1){ state.qty--; refreshSelection(); } });
+  $("qtyPlus").addEventListener("click",function(){ if(state.qty<20){ state.qty++; refreshSelection(); } });
+  Array.prototype.forEach.call(sheet.querySelectorAll("[data-item]"),function(btn){
+    btn.addEventListener("click",function(){
+      state.itemIndex = Number(btn.dataset.item);
+      refreshSelection();
+    });
+  });
+  refreshSelection();
+  bindPayOptions($("orderPayOpts"),"order",function(k){
+    state.pay=k;
+    setPriceMode(k==="flexy" ? "flexy" : "normal");
+    refreshSelection();
+  });
+  $("confirm").addEventListener("click",reviewOrder);
+}
+
+function howCharging(g){
+  if(g[0]==="telegram") return "نجوم تيليجرام Stars تتشحن على اسم المستخدم اللي دخلتو مباشرة بعد تأكيد الدفع، بلا ما نحتاجو كلمة السر. تأكد بلي اسم المستخدم صحيح، خاطر النجوم تروح لهذاك الحساب.";
+  if(g[0]==="tiktok") return "عملات تيك توك تتشحن على اسم المستخدم اللي دخلتو مباشرة بعد تأكيد الدفع، وتظهر في رصيد العملات تاع حسابك. ما نحتاجوش كلمة السر أبداً، غير تأكد بلي الحساب تاعك والاسم صحيح.";
+  return "الشحن يتم بالـ ID برك: اختر العرض والكمية، دخل "+g[7]+" بدقة، راجع الطلب وأكدو، ومن بعد خلّص وابعث وصل الدفع مع كود الطلب في تيليجرام @ashhenli_bot. نشحنو "+g[5]+" ولا الميزة الخاصة لحسابك مباشرة، أغلب الطلبات تكمل في دقائق بعد تأكيد الدفع. ما نطلبوش كلمة السر أبداً، وإذا غلطت في الـ ID تواصل معانا قبل الشحن.";
+}
+
+function reviewOrder(){
+  var g=state.game, item=selectedItem(g);
+  var isEF = g[0]==="efootball";
+  var pidEl = $("playerId");
+  var pid = pidEl ? pidEl.value.trim() : "";
+  if(!isEF && pid.length<3){
+    $("err").textContent="دخل "+g[7]+" أولاً، وتأكد بلي صحيح.";
+    $("playerId").focus();
+    return;
+  }
+  var total = orderTotal(g);
+  if(state.pay==="balance" && state.balance < total){
+    $("err").textContent="رصيد المتجر تاعك ("+fmt(state.balance)+" دج) ما يكفيش لهذا الطلب ("+fmt(total)+" دج). اشحن رصيدك أولاً ولا اختر طريقة دفع أخرى.";
+    return;
+  }
+  var nameEl=$("playerName"), phoneEl=$("playerPhone");
+  var name=isEF ? "" : (nameEl ? nameEl.value.trim() : "");
+  var phone=isEF ? "" : (phoneEl ? phoneEl.value.trim() : "");
+  if(!state.currentOrderCode) state.currentOrderCode = orderCode();
+  sheet.innerHTML =
+    '<div class="sheet-head"><div><h3 id="sheetTitle">'+(isEF ? "📋 تفاصيل طلب لعبة إيفوتبول موبايل (بالحساب)" : "مراجعة الطلب")+'</h3>'+
+    '<p>تأكد من المعلومات قبل التأكيد النهائي.</p></div>'+
+    '<button type="button" class="close" aria-label="إغلاق">✕</button></div>'+
+    '<div class="review">'+
+      '<div class="r-row"><span>'+(g[3]==="app"?"التطبيق":"اللعبة")+'</span><b>'+esc(isEF ? "إيفوتبول موبايل (بالحساب)" : g[2])+" ("+esc(g[1])+")</b></div>"+
+      '<div class="r-row"><span>'+(item.isExtra?"العرض الخاص":"الباقة")+'</span><b>'+esc(item.label)+"</b></div>"+
+      '<div class="r-row"><span>الكمية</span><b>'+state.qty+"</b></div>"+
+      '<div class="r-row"><span>سعر الوحدة</span><b>'+fmt(item.price)+" دج"+(state.priceMode==="flexy"?" (بالفليكسي، العادي "+fmt(item.basePrice)+" دج)":" (العادي، بالفليكسي "+fmt(item.flexyPrice)+" دج)")+"</b></div>"+
+      (isEF
+        ? '<div class="r-row"><span>طريقة الشحن</span><b>بالحساب — تخلّص أولاً، تنتظر دورك، والمحل يبعث لك رابط صفحة دخول KONAMI؛ بلا أي معلومة شخصية</b></div>'
+        : '<div class="r-row"><span>'+esc(g[7])+'</span><b dir="ltr">'+esc(pid)+"</b></div>")+
+      (name?'<div class="r-row"><span>الاسم</span><b>'+esc(name)+"</b></div>":"")+
+      (phone?'<div class="r-row"><span>الهاتف</span><b dir="ltr">'+esc(phone)+"</b></div>":"")+
+      '<div class="r-row"><span>طريقة الدفع</span><b>'+esc(PAY[state.pay].label+" "+PAY[state.pay].en)+"</b></div>"+
+      '<div class="r-row"><span>كود الطلب</span><b class="ltr-num">'+state.currentOrderCode+"</b></div>"+
+      '<div class="r-row r-total"><span>المجموع</span><b>'+fmt(total)+" دج</b></div>"+
+    "</div>"+
+    paymentDetailHTML(state.pay, total, state.currentOrderCode)+
+    (isEF ? efootballGuideHTML()
+          : '<details class="how-box" open><summary>كيف يتم الشحن؟</summary><p>'+esc(howCharging(g))+"</p></details>")+
+    '<div class="review-actions">'+
+      '<button type="button" class="btn" id="finalConfirm">تأكيد الطلب نهائياً</button>'+
+      '<button type="button" class="btn ghost" id="backEdit">رجوع للتعديل</button>'+
+    "</div>";
+  sheet.scrollTop=0;
+  sheet.querySelector(".close").addEventListener("click",closeOrder);
+  $("backEdit").addEventListener("click",function(){
+    renderOrder();
+    var pidBack = $("playerId"); if(pidBack) pidBack.value=pid;
+    var nameBack=$("playerName"), phoneBack=$("playerPhone");
+    if(nameBack) nameBack.value=name;
+    if(phoneBack) phoneBack.value=phone;
+  });
+  $("finalConfirm").addEventListener("click",function(){ confirmOrder(pid,name,phone); });
+}
+
+function confirmOrder(pid,name,phone){
+  var g=state.game, item=selectedItem(g);
+  var isEF = g[0]==="efootball";
+  var total=orderTotal(g);
+  if(!state.currentOrderCode) state.currentOrderCode = orderCode();
+  var code=state.currentOrderCode;
+  var payLabel=PAY[state.pay].label+" "+PAY[state.pay].en;
+
+  var lines=[
+    "طلب شحن جديد — "+code,
+    (g[3]==="app"?"التطبيق: ":"اللعبة: ")+(isEF ? "إيفوتبول موبايل (بالحساب)" : g[2])+" ("+g[1]+")",
+    (item.isExtra?"العرض الخاص: ":"الباقة: ")+item.label+(state.qty>1?" × "+state.qty:""),
+    "سعر الوحدة: "+fmt(item.price)+" دج"+(state.priceMode==="flexy"?" (بالفليكسي)":""),
+    "المبلغ الإجمالي: "+fmt(total)+" دج",
+    isEF ? "طريقة الشحن: بالحساب — الزبون يخلّص أولاً وينتظر دورو، والمحل يبعث لو رابط صفحة دخول KONAMI في البوت / صفحة الطلب، والزبون ما يرسل حتى معلومة شخصية (لا رابط لا إيميل لا كلمة سر)" : g[7]+": "+pid,
+    "طريقة الدفع: "+payLabel
+  ];
+  if(!isEF && name) lines.push("الاسم: "+name);
+  if(!isEF && phone) lines.push("الهاتف: "+phone);
+  if(state.pay==="flexy") lines.push("📱 رقم الفليكسي: "+FLEXY_NUMBER+" — ابعث فليكسي "+fmt(total)+" دج للرقم "+FLEXY_NUMBER+"، ثم ابعث صورة الوصل");
+  else if(state.pay==="baridi" || state.pay==="ccp") lines.push("RIP: "+PAY_RIP+" — حوّل "+fmt(total)+" دج مع كود الطلب "+code+"، ثم ابعث صورة الوصل");
+  else if(state.pay==="dahabia") lines.push("EDAHABIA: الدفع بالبطاقة عبر رابط آمن يصلك في البوت — المبلغ "+fmt(total)+" دج، كود الطلب "+code);
+  else if(state.pay==="satim") lines.push("💳 بطاقة CIB / الذهبية (SATIM): راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ "+fmt(total)+" دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل — كود الطلب "+code);
+  var summary=lines.join("\n");
+
+  addOrder({
+    code:code, title:isEF ? "إيفوتبول موبايل (بالحساب)" : g[2],
+    detail:item.detail+(state.qty>1?" × "+state.qty:"")+" · "+(isEF ? "بالحساب — المحل يبعث رابط الدخول بعد الدفع وانتظار الدور" : pid),
+    amount:total, pay:state.pay, img:g[10] ? "assets/games/"+g[10]+".jpg" : null,
+    mono:mono(g), grad:g[8]
+  });
+
+
+  sheet.innerHTML =
+    '<div class="success">'+
+      '<div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></div>'+
+      "<h3>"+(isEF && state.pay==="balance" ? "تم إنشاء طلبك — طلبك قيد التنفيذ الآن" : "تم إنشاء طلبك")+"</h3>"+
+      '<p style="margin:0;color:var(--muted)">'+(isEF
+        ? "خلّص أولاً وابعث صورة الوصل مع كود الطلب، ثم انتظر دورك. المحل هو اللي يبعث لك رابط صفحة دخول KONAMI في رسائل البوت / صفحة الطلب، وانت تفتحو خلال 5 دقائق وتسجّل الدخول بنفسك."
+        : "احتفظ بكود الطلب، راح تحتاجو مع وصل الدفع. الطلب راهو في «طلباتي».")+"</p>"+
+      statusTrackHTML("payment")+
+      '<span class="code">'+code+"</span>"+
+      '<div class="summary">'+esc(summary)+"</div>"+
+      '<div class="notice"><b>الخطوة الجاية — الدفع بـ'+esc(payLabel)+"</b>"+
+        payStepsHTML(state.pay, total, code)+"</div>"+
+      '<div class="actions">'+
+        '<a class="btn tg" href="https://t.me/ashhenli_bot" target="_blank" rel="noopener">ابعث الوصل في تيليجرام</a>'+
+        '<button type="button" class="btn ghost" id="copyBtn">انسخ تفاصيل الطلب</button>'+
+        '<button type="button" class="btn ghost" id="againBtn">طلب آخر</button>'+
+      "</div>"+
+      '<div class="saved-note" id="copyNote" role="status"></div>'+
+    "</div>";
+  sheet.scrollTop=0;
+
+  $("copyBtn").addEventListener("click",function(){
+    function done(){ $("copyNote").textContent="تم نسخ تفاصيل الطلب. الصقها في تيليجرام مع وصل الدفع."; }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=summary; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ $("copyNote").textContent="ما قدرناش ننسخو تلقائياً، انسخ التفاصيل يدوياً من الفوق."; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(summary).then(done,fallback);
+    } else fallback();
+  });
+  $("againBtn").addEventListener("click",closeOrder);
+}
+
+
+/* ================= phone / internet / bills services ================= */
+var SERVICES = {
+  aliexpress:{title:"AliExpress", mono:"AE", grad:"#e62e04,#8f1d00",
+    operators:["طلب منتج من AliExpress","دفع طلب AliExpress"],
+    amounts:[500,1000,2000,5000], fieldLabel:"رابط المنتج ولا رقم الطلب في AliExpress", placeholder:"الصق الرابط هنا",
+    how:"اختر نوع الطلب والمبلغ بالدينار ودخل رابط المنتج بدقة، راجع الطلب وأكدو، ومن بعد خلّص بالبريدي موب، الذهبية، CCP ولا Flexy وابعث وصل الدفع مع كود الطلب في تيليجرام @ashhenli_bot، ونطلبو لك المنتج ونعلموك بالتتبع."},
+  phone:{title:"شحن الهاتف", mono:"PH", grad:"#2ee06f,#0b6e4f",
+    operators:["Mobilis موبيليس","Djezzy جيزي","Ooredoo أوريدو"],
+    amounts:[100,200,500,1000], fieldLabel:"رقم الهاتف اللي يتشحن", placeholder:"05 / 06 / 07…",
+    how:"اختر المشغل والمبلغ ودخل رقم الهاتف بدقة، راجع الطلب وأكدو، ومن بعد خلّص وابعث وصل الدفع مع كود الطلب في تيليجرام @ashhenli_bot، ويتشحن الرصيد لرقمك مباشرة."},
+  internet:{title:"الإنترنت", mono:"NET", grad:"#8b7bff,#4a3fd6",
+    operators:["Idoom ADSL","Idoom Fibre","Mobilis 4G","Djezzy 4G","Ooredoo 4G"],
+    amounts:[1000,2000,3000,5000], fieldLabel:"رقم الهاتف الثابت ولا رقم الاشتراك", placeholder:"دخل الرقم هنا",
+    how:"اختر نوع الإنترنت والمبلغ ودخل رقم الاشتراك بدقة، راجع الطلب وأكدو، ومن بعد خلّص وابعث وصل الدفع مع كود الطلب في تيليجرام @ashhenli_bot، وتتجدد الخدمة على اشتراكك."},
+  bills:{title:"الفواتير", mono:"BILL", grad:"#ff6b6b,#b91c1c",
+    operators:["Sonelgaz سونلغاز","ADE الماء","اتصالات الجزائر"],
+    amounts:[500,1000,2000,5000], fieldLabel:"رقم مرجع الفاتورة", placeholder:"دخل مرجع الفاتورة هنا",
+    how:"اختر الجهة والمبلغ ودخل مرجع الفاتورة بدقة، راجع الطلب وأكدو، ومن بعد خلّص وابعث وصل الدفع مع كود الطلب في تيليجرام @ashhenli_bot، وتتخلص فاتورتك ويرجع لك التأكيد."}
+};
+var svcState = {kind:null, operator:0, amount:0, pay:"baridi", code:null};
+function openService(kind){
+  var svc = SERVICES[kind];
+  svcState = {kind:kind, operator:0, amount:svc.amounts[1] || svc.amounts[0],
+              pay: state.priceMode==="flexy" ? "flexy" : "baridi", code:orderCode()};
+  lastFocus = document.activeElement;
+  renderService();
+  overlay.classList.add("open");
+  document.body.style.overflow="hidden";
+  sheet.scrollTop=0;
+  var c=sheet.querySelector(".close"); if(c) c.focus();
+}
+function svcPrice(){ return svcState.amount; }
+function renderService(){
+  var svc = SERVICES[svcState.kind];
+  sheet.innerHTML =
+    '<div class="sheet-head"><div><h3 id="sheetTitle">'+esc(svc.title)+"</h3>"+
+    '<p>ادفع بالدينار: BaridiMob، الذهبية، بطاقة CIB / الذهبية (SATIM)، CCP، Flexy ولا رصيد المتجر.</p></div>'+
+    '<button type="button" class="close" aria-label="إغلاق">✕</button></div>'+
+
+    '<h4><span class="n">1</span> اختر المشغل ولا الجهة</h4>'+
+    '<div class="svc-opts" id="svcOps">'+
+      svc.operators.map(function(op,i){
+        return '<button type="button" class="amt" data-op="'+i+'" aria-pressed="'+(i===svcState.operator)+'" style="font-size:.98rem">'+esc(op)+"</button>";
+      }).join("")+
+    "</div>"+
+
+    '<h4><span class="n">2</span> اختر المبلغ</h4>'+
+    '<div class="amt-row" id="svcAmts">'+
+      svc.amounts.map(function(a){
+        return '<button type="button" class="amt" data-amt="'+a+'" aria-pressed="'+(a===svcState.amount)+'">'+fmt(a)+" دج</button>";
+      }).join("")+
+    "</div>"+
+    '<p class="hint" id="svcPriceNote"></p>'+
+
+    '<details class="how-box"><summary>كيف يتم الشحن؟</summary><p>'+esc(svc.how)+"</p></details>"+
+
+    '<h4><span class="n">3</span> المعلومات</h4>'+
+    '<div class="field"><label for="svcRef">'+esc(svc.fieldLabel)+"</label>"+
+      '<input id="svcRef" type="text" autocomplete="off" placeholder="'+esc(svc.placeholder)+'" dir="ltr" style="text-align:left">'+
+      '<div class="hint">تأكد مليح من الرقم، الشحن ولا الدفع يروح لهذا الرقم.</div></div>'+
+    '<div class="err" id="svcErr" role="alert"></div>'+
+
+    '<h4><span class="n">4</span> طريقة الدفع</h4>'+
+    '<div class="pay-opts" id="svcPayOpts">'+payOptionsHTML(svcState.pay,"svc")+"</div>"+
+    '<div id="svcPayDetail"></div>'+
+
+    '<div class="total-bar">'+
+      '<div class="sum"><small id="svcTotalLbl">المجموع</small><b id="svcTotal"></b></div>'+
+      '<button type="button" class="btn" id="svcConfirm">مراجعة الطلب</button>'+
+    "</div>";
+
+  sheet.querySelector(".close").addEventListener("click",closeOrder);
+  function refreshSvc(){
+    Array.prototype.forEach.call($("svcOps").children,function(b){
+      b.setAttribute("aria-pressed", String(Number(b.dataset.op)===svcState.operator));
+    });
+    Array.prototype.forEach.call($("svcAmts").children,function(b){
+      b.setAttribute("aria-pressed", String(Number(b.dataset.amt)===svcState.amount));
+    });
+    $("svcTotal").textContent = fmt(svcPrice())+" دج";
+    $("svcTotalLbl").textContent = svc.title+" — "+svc.operators[svcState.operator]+
+      (state.priceMode==="flexy" ? " — بسعر الفليكسي" : "");
+    $("svcPriceNote").textContent = state.priceMode==="flexy"
+      ? "📱 رقم الفليكسي: "+FLEXY_NUMBER+" — تخلّص نفس المبلغ كرصيد Flexy: "+fmt(svcPrice())+" دج، والحجز محفوظ 15 دقيقة."
+      : "تقدر تخلّص تاني بالفليكسي على الرقم "+FLEXY_NUMBER+": نفس المبلغ كرصيد Flexy، والحجز محفوظ 15 دقيقة.";
+    if(!svcState.code) svcState.code = orderCode();
+    $("svcPayDetail").innerHTML = paymentDetailHTML(svcState.pay, svcPrice(), svcState.code);
+  }
+  Array.prototype.forEach.call($("svcOps").children,function(b){
+    b.addEventListener("click",function(){ svcState.operator=Number(b.dataset.op); refreshSvc(); });
+  });
+  Array.prototype.forEach.call($("svcAmts").children,function(b){
+    b.addEventListener("click",function(){ svcState.amount=Number(b.dataset.amt); refreshSvc(); });
+  });
+  bindPayOptions($("svcPayOpts"),"svc",function(k){
+    svcState.pay=k;
+    setPriceMode(k==="flexy" ? "flexy" : "normal");
+    refreshSvc();
+  });
+  refreshSvc();
+  $("svcConfirm").addEventListener("click",reviewService);
+}
+function reviewService(){
+  var svc = SERVICES[svcState.kind];
+  var ref = $("svcRef").value.trim();
+  if(ref.length<6){
+    $("svcErr").textContent="دخل "+svc.fieldLabel+" بدقة أولاً.";
+    $("svcRef").focus();
+    return;
+  }
+  var total = svcPrice();
+  if(svcState.pay==="balance" && state.balance < total){
+    $("svcErr").textContent="رصيد المتجر تاعك ("+fmt(state.balance)+" دج) ما يكفيش ("+fmt(total)+" دج). اشحن رصيدك أولاً ولا اختر طريقة دفع أخرى.";
+    return;
+  }
+  var op = svc.operators[svcState.operator];
+  sheet.innerHTML =
+    '<div class="sheet-head"><div><h3 id="sheetTitle">مراجعة الطلب</h3>'+
+    '<p>تأكد من المعلومات قبل التأكيد النهائي.</p></div>'+
+    '<button type="button" class="close" aria-label="إغلاق">✕</button></div>'+
+    '<div class="review">'+
+      '<div class="r-row"><span>الخدمة</span><b>'+esc(svc.title)+"</b></div>"+
+      '<div class="r-row"><span>المشغل / الجهة</span><b>'+esc(op)+"</b></div>"+
+      '<div class="r-row"><span>'+esc(svc.fieldLabel)+'</span><b dir="ltr">'+esc(ref)+"</b></div>"+
+      '<div class="r-row"><span>طريقة الدفع</span><b>'+esc(PAY[svcState.pay].label+" "+PAY[svcState.pay].en)+"</b></div>"+
+      '<div class="r-row"><span>كود الطلب</span><b class="ltr-num">'+svcState.code+"</b></div>"+
+      '<div class="r-row r-total"><span>المجموع</span><b>'+fmt(total)+" دج"+(state.priceMode==="flexy"?" (بالفليكسي)":"")+"</b></div>"+
+    "</div>"+
+    paymentDetailHTML(svcState.pay, total, svcState.code)+
+    '<details class="how-box" open><summary>كيف يتم الشحن؟</summary><p>'+esc(svc.how)+"</p></details>"+
+    '<div class="review-actions">'+
+      '<button type="button" class="btn" id="svcFinal">تأكيد الطلب نهائياً</button>'+
+      '<button type="button" class="btn ghost" id="svcBack">رجوع للتعديل</button>'+
+    "</div>";
+  sheet.scrollTop=0;
+  sheet.querySelector(".close").addEventListener("click",closeOrder);
+  $("svcBack").addEventListener("click",function(){ renderService(); $("svcRef").value=ref; });
+  $("svcFinal").addEventListener("click",function(){
+    if(!svcState.code) svcState.code = orderCode();
+    var code=svcState.code;
+    var summary=[
+      "طلب "+svc.title+" جديد — "+code,
+      "المشغل / الجهة: "+op,
+      svc.fieldLabel+": "+ref,
+      "المبلغ الإجمالي: "+fmt(total)+" دج"+(state.priceMode==="flexy"?" (بالفليكسي)":""),
+      "طريقة الدفع: "+PAY[svcState.pay].label+" "+PAY[svcState.pay].en,
+      svcState.pay==="flexy"
+        ? "📱 رقم الفليكسي: "+FLEXY_NUMBER+" — ابعث فليكسي "+fmt(total)+" دج للرقم "+FLEXY_NUMBER+"، ثم ابعث صورة الوصل"
+        : (svcState.pay==="baridi" || svcState.pay==="ccp")
+          ? "RIP: "+PAY_RIP+" — حوّل "+fmt(total)+" دج مع كود الطلب "+code+"، ثم ابعث صورة الوصل"
+          : svcState.pay==="dahabia"
+            ? "EDAHABIA: الدفع بالبطاقة عبر رابط آمن يصلك في البوت — المبلغ "+fmt(total)+" دج، كود الطلب "+code
+            : svcState.pay==="satim"
+              ? "💳 بطاقة CIB / الذهبية (SATIM): راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ "+fmt(total)+" دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل — كود الطلب "+code
+              : "رصيد المتجر — كود الطلب "+code,
+      "معرّفي: "+myStoreId()
+    ].join("\n");
+    addOrder({
+      code:code, title:svc.title+" — "+op, detail:ref,
+      amount:total, pay:svcState.pay, img:null, mono:svc.mono, grad:svc.grad
+    });
+    sheet.innerHTML =
+      '<div class="success">'+
+        '<div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg></div>'+
+        "<h3>تم إنشاء طلبك</h3>"+
+        '<p style="margin:0;color:var(--muted)">احتفظ بكود الطلب، راح تحتاجو مع وصل الدفع. الطلب راهو في «طلباتي» والسجل.</p>'+
+        statusTrackHTML("payment")+
+        '<span class="code">'+code+"</span>"+
+        '<div class="summary">'+esc(summary)+"</div>"+
+        '<div class="notice"><b>الخطوة الجاية — الدفع بـ'+esc(PAY[svcState.pay].label)+"</b>"+
+          payStepsHTML(svcState.pay, total, code)+"</div>"+
+        '<div class="actions">'+
+          '<a class="btn tg" href="https://t.me/ashhenli_bot" target="_blank" rel="noopener">ابعث الوصل في تيليجرام</a>'+
+          '<button type="button" class="btn ghost" id="svcCopy">انسخ تفاصيل الطلب</button>'+
+          '<button type="button" class="btn ghost" id="svcAgain">طلب آخر</button>'+
+        "</div>"+
+        '<div class="saved-note" id="svcCopyNote" role="status"></div>'+
+      "</div>";
+    sheet.scrollTop=0;
+    $("svcCopy").addEventListener("click",function(){
+      copyText(summary, $("svcCopyNote"), "تم نسخ تفاصيل الطلب. الصقها في تيليجرام مع وصل الدفع.");
+    });
+    $("svcAgain").addEventListener("click",closeOrder);
+  });
+}
+
+/* ================= support: AI assistant + tickets ================= */
+function assistantAnswer(q){
+  var t = q.toLowerCase();
+  function has(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i])>-1) return true; return false; }
+  if(has("إيفوتبول","ايفوتبول","efootball","كونامي","konami")) return "إيفوتبول موبايل (بالحساب): اختر العرض وادفع أولاً، ثم انتظر دورك. المحل هو اللي يبعث لك رابط صفحة دخول KONAMI في رسائل البوت / صفحة الطلب، وانت تفتحو خلال 5 دقائق وتسجل الدخول بنفسك (الإيميل ثم كلمة السر، ورمز التحقق من بريدك إن طُلب). ما ترسلش لا رابط لا إيميل لا كلمة سر. الشحن يبدأ تلقائياً، وبعدو انقل البيانات وسجل الدخول من جديد. الشرح بالفيديو (1:28) والخطوات التسعة تلقاهم في صفحة إيفوتبول.";
+  if(has("فليكسي","flexy")) return "📱 رقم الفليكسي: "+FLEXY_NUMBER+". السعر بالفليكسي أغلى شوية من السعر العادي في كل العروض. مثال: eFootball 100 كوينز بـ250 دج عادي وبـ270 دج بالفليكسي. كي تختار فليكسي يظهر لك المبلغ بالضبط وكود الطلب DZ-: ابعث فليكسي [المبلغ] دج للرقم "+FLEXY_NUMBER+"، ثم ابعث صورة الوصل مع كود الطلب. الحجز محفوظ 15 دقيقة، وتعبئة الرصيد عبر Flexy يتخصم منها 13%.";
+  if(has("بريدي","baridi")) return "الدفع بـBaridiMob يكون بالتحويل إلى RIP: "+PAY_RIP+"، مع المبلغ بالضبط وكود الطلب DZ-، ثم ابعث صورة الوصل في تيليغرام @ashhenli_bot. الحد الأدنى لإيداع الرصيد 500 دج.";
+  if(has("satim","ساتيم")) return "الدفع بـ💳 بطاقة CIB / الذهبية (SATIM): اختر SATIM في الطلب ويظهر لك المبلغ بالضبط وكود الطلب DZ-. راح يبعثلك صاحب المحل رابط دفع SATIM خاص بطلبك بالمبلغ [المبلغ] دج — خلص بالبطاقة الذهبية أو CIB، ثم ابعث صورة الوصل مع كود الطلب في تيليغرام @ashhenli_bot. الرابط خاص بطلبك وينتهي بعد دقائق، فخلّص كي يوصلك، وما تشاركش الرقم السري تاع بطاقتك مع أي واحد.";
+  if(has("ذهبية","edahabia","cib","بطاقة")) return "الدفع بالبطاقة الذهبية EDAHABIA ولا CIB يكون غير عبر رابط دفع آمن يصلك في البوت، مع المبلغ بالضبط وكود الطلب DZ-. ما تشاركش الرقم السري تاع بطاقتك مع أي واحد.";
+  if(has("ccp")) return "الدفع بـCCP يكون بالتحويل إلى RIP: "+PAY_RIP+"، مع المبلغ بالضبط وكود الطلب DZ-، ثم ابعث صورة الإيصال في تيليغرام @ashhenli_bot. المراجعة يدوية.";
+  if(has("باتل","pass","عضوية","بطاقة أسبوعية","بطاقة شهرية","prime","welkin")) return "واه، كل لعبة فيها ميزاتها الخاصة: باتل باس، عضويات وبطاقات أسبوعية وشهرية. ادخل للعبة تاعك وتلقى العروض الخاصة مع الباقات. مثال: PUBG Prime Plus، عضوية فري فاير الأسبوعية والشهرية، وWelkin Moon تاع Genshin.";
+  if(has("سعر","شحال","ثمن","price")) return "الأسعار تبدا من 70 دج، وكل عرض عندو سعر عادي وسعر أغلى شوية بالفليكسي. شوف صفحة «الأسعار» باش تلقى كل الـ73 مدخل بكل العروض، ولا ابحث على لعبتك في الرئيسية وادخل ليها.";
+  if(has("id","آيدي","غلطت","كلمة السر","معرف")) return "في أغلب الألعاب الشحن يتم بالـ ID برك، وتلقى زر «❓ أين أجد معرف اللاعب؟» في كل لعبة. إيفوتبول بالحساب ما يحتاج حتى معلومة. ما نطلبوش كلمة السر أبداً. تأكد مليح من الـ ID قبل التأكيد، وإذا غلطت تواصل معانا في تيليغرام @ashhenli_bot قبل ما يتشحن الطلب ونصححوه.";
+  if(has("وقت","شحال ياخذ","تأخير","وصل","حالة")) return "بعد ما يوصلنا وصل الدفع وكود الطلب، أغلب الطلبات تتشحن في دقائق. تقدر تشوف طلباتك في «طلباتي» والسجل، وإذا صرا تأخير ابعث كود الطلب في تيليغرام @ashhenli_bot.";
+  if(has("رصيد","إيداع","تحويل")) return "من صفحة «رصيدي» تقدر تدير إيداع (BaridiMob من 500 دج، الذهبية، بطاقة CIB / الذهبية (SATIM)، CCP، ولا Flexy مع خصم 13% يتخصم من التعبئة)، تحوّل رصيد لصاحبك بالـ ID تاعو، وتشوف السجل تاع معاملاتك.";
+  if(has("هاتف","إنترنت","فاتورة","سونلغاز","موبيليس","جيزي","أوريدو")) return "عندنا تاني شحن الهاتف (موبيليس، جيزي، أوريدو)، الإنترنت (Idoom و4G)، ودفع الفواتير (سونلغاز والماء). تلقاهم في بلاطات الرئيسية الفوق.";
+  if(has("سلام","مرحبا","اهلا","أهلا")) return "مرحباً بيك في اشحنلي! عندنا 71 لعبة + تيك توك + تيليجرام، بأسعار بالدينار، والدفع بالفليكسي متوفر تاني. اسألني على الأسعار ولا طرق الدفع ولا الباتل باس.";
+  return "نقدر نعاونك في الأسعار، الفليكسي، طرق الدفع (BaridiMob، الذهبية، بطاقة CIB / الذهبية (SATIM)، CCP، Flexy، رصيد المتجر)، الباتل باس والعضويات، ولا حالة الطلب. وإذا حبيت إنسان يجاوبك، ابعث في تيليغرام @ashhenli_bot مع معرّفك: "+myStoreId();
+}
+function addChatMsg(text, who){
+  var box=$("chatBox");
+  var div=document.createElement("div");
+  div.className="msg "+who;
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+var QUICK_Q = ["شحال السعر بالفليكسي؟","كيفاش نخلّص بـBaridiMob؟","كاين باتل باس؟","شحال ياخذ الشحن؟","كيفاش نشحن رصيدي؟"];
+$("quickRow").innerHTML = QUICK_Q.map(function(q){
+  return '<button type="button" class="chip" data-q="'+esc(q)+'">'+esc(q)+"</button>";
+}).join("");
+Array.prototype.forEach.call($("quickRow").children,function(btn){
+  btn.addEventListener("click",function(){
+    addChatMsg(btn.dataset.q,"me");
+    addChatMsg(assistantAnswer(btn.dataset.q),"bot");
+  });
+});
+$("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("chatInput").value.trim();
+  if(!v) return;
+  $("chatInput").value="";
+  addChatMsg(v,"me");
+  addChatMsg(assistantAnswer(v),"bot");
+});
+$("ticketBtn").addEventListener("click",function(){
+  var subject=$("ticketSubject").value;
+  var orderCodeRef=$("ticketCode").value.trim();
+  var msg=$("ticketMsg").value.trim();
+  if(msg.length<8){
+    $("ticketErr").textContent="اشرح المشكل شوية بالتفصيل باش نقدرو نعاونوك.";
+    return;
+  }
+  $("ticketErr").textContent="";
+  var code="TK-"+orderCode().slice(3);
+  state.tickets.unshift({code:code,subject:subject,order:orderCodeRef,msg:msg});
+  $("ticketMsg").value="";
+  renderTickets();
+});
+function renderTickets(){
+  if(!state.tickets.length){ $("ticketList").innerHTML=""; return; }
+  $("ticketList").innerHTML = state.tickets.map(function(t){
+    return '<div class="ticket-item"><b>'+esc(t.subject)+'</b> — كود التذكرة: <span class="ltr-num">'+t.code+"</span>"+
+      (t.order?' · كود الطلب: <span class="ltr-num">'+esc(t.order)+"</span>":"")+
+      '<div style="color:var(--muted);margin-top:4px">'+esc(t.msg)+"</div>"+
+      '<div style="margin-top:8px"><a class="btn tg" style="min-height:44px" href="https://t.me/ashhenli_bot" target="_blank" rel="noopener">ابعث التذكرة في تيليجرام</a></div></div>';
+  }).join("") +
+  '<p class="hint">ابعث كود التذكرة ومعرّفك ('+myStoreId()+') في تيليغرام @ashhenli_bot باش يتابعو معاك المشكل.</p>';
+}
+
+/* ================= user + theme ================= */
+(function(){
+  /* Show the Telegram customer's name/photo instead of "زائر". Retry for a
+     few seconds in case telegram-web-app.js arrives after this script, and
+     re-check on load / hash change; outside Telegram it stays "زائر". */
+  /* If this page is embedded in a wrapper frame, Telegram's launch params
+     (#tgWebAppData=...) land on the wrapper's URL, not on this document,
+     and a cross-origin wrapper's hash cannot be read from inside. The only
+     channel left is postMessage: accept init data relayed by the wrapper,
+     and ask the parent frame for it. When the page itself is the top-level
+     Mini App document, the hash parser above already has the customer. */
+  window.addEventListener("message",function(ev){
+    try{
+      var d = ev.data, u = null;
+      if(typeof d==="string") u = tgUserFromLaunchString(d);
+      else if(d && typeof d==="object"){
+        if(d.user && (d.user.id || d.user.first_name)) u = d.user;
+        else if(d.tgWebAppData) u = tgUserFromInitData(String(d.tgWebAppData));
+        else if(d.initData) u = tgUserFromInitData(String(d.initData));
+        else if(d.initDataUnsafe && d.initDataUnsafe.user) u = d.initDataUnsafe.user;
+      }
+      if(u){ tgRelayedUser = u; applyTelegramUser(); }
+    }catch(e){}
+  });
+  try{
+    if(window.parent && window.parent!==window)
+      window.parent.postMessage({type:"ashhenli:requestTelegramInitData"},"*");
+  }catch(e){}
+  if(!applyTelegramUser()){
+    var tries = 0;
+    var timer = setInterval(function(){
+      tries++;
+      if(applyTelegramUser() || tries>=40){
+        clearInterval(timer);
+        if(!tgUser()){ var h=$("guestHint"); if(h) h.hidden=false; }
+      }
+    },250);
+    window.addEventListener("load",applyTelegramUser);
+    window.addEventListener("hashchange",applyTelegramUser);
+    if(!window.Telegram){
+      var s = document.createElement("script");
+      s.src = "https://telegram.org/js/telegram-web-app.js";
+      s.onload = applyTelegramUser;
+      document.head.appendChild(s);
+    }
+  }
+  $("themeBtn").addEventListener("click",function(){
+    var light = document.body.classList.toggle("light");
+    this.textContent = light ? "🌙" : "☀️";
+    this.setAttribute("aria-pressed", String(light));
+  });
+})();
+
+/* ================= init ================= */
+renderGrid();
+renderPrices();
+renderPricesPayDetail();
+renderPayCards();
+renderWallet();
+renderOrders();
+renderHistory();
+$("supportEfGuide").innerHTML = efootballGuideHTML();
+$("supportMyId").textContent = myStoreId();
+$("earnMyId").textContent = myStoreId();
+addChatMsg("مرحباً بيك في اشحنلي! أنا المساعد الذكي تاع المتجر. اسألني على الأسعار، الفليكسي، طرق الدفع، الباتل باس ولا حالة الطلب.","bot");
+</script>
+</body>
+</html>
